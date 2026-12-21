@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solucions — SQL dins de PL/SQL · AEA3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#f7f5f0; --card:#ffffff; --ink:#1c1917; --ink-2:#57534e; --ink-3:#a8a29e;
+  --border:#e7e5e4; --accent:#9a3412; --accent-mid:#c2410c; --accent-bg:#fff7ed; --accent-bdr:#fed7aa;
+  --blue:#1e40af; --blue-bg:#eff6ff; --blue-bdr:#bfdbfe;
+  --green:#166534; --green-bg:#f0fdf4; --green-bdr:#bbf7d0;
+  --red:#991b1b; --red-bg:#fef2f2; --red-bdr:#fecaca;
+  --code-bg:#1e293b; --code-text:#e2e8f0; --r:10px; --r-sm:6px;
+}
+body { font-family:'DM Sans',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px; }
+.merce-top { height:5px; background:linear-gradient(90deg,#9a3412 0%,#c2410c 50%,#9a3412 100%); }
+.site-head { background:var(--card); border-bottom:1px solid var(--border); padding:0 24px; }
+.head-inner { max-width:900px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:56px; }
+.brand { text-decoration:none; display:flex; flex-direction:column; }
+.brand-mark { font-family:'DM Serif Display',serif; font-size:1.1rem; color:var(--ink); }
+.brand-sub { font-size:11px; color:var(--ink-3); letter-spacing:.04em; }
+.head-course { font-size:13px; color:var(--ink-2); }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 80px; }
+.sol-header { margin-bottom:36px; padding-bottom:24px; border-bottom:1.5px solid var(--border); }
+.sol-title { font-family:'DM Serif Display',Georgia,serif; font-size:2rem; margin-bottom:6px; }
+.sol-sub { font-size:14px; color:var(--ink-2); margin-bottom:14px; }
+.badge { font-size:11px; font-weight:600; padding:3px 11px; border-radius:20px; letter-spacing:.05em; text-transform:uppercase; display:inline-block; }
+.b-sol { background:#1e40af; color:#fff; }
+.back-link { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--accent); text-decoration:none; padding:7px 14px; border:1.5px solid var(--accent-bdr); border-radius:var(--r-sm); background:var(--accent-bg); transition:background .12s; }
+.back-link:hover { background:var(--accent-mid); color:#fff; border-color:var(--accent-mid); }
+.exercise { margin-bottom:32px; padding-bottom:32px; border-bottom:1px solid var(--border); scroll-margin-top:20px; }
+.exercise:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+.ex-head { display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; }
+.ex-num { min-width:30px; height:30px; background:var(--accent-mid); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; flex-shrink:0; }
+.ex-name { font-weight:600; font-size:15px; color:var(--ink); }
+.ex-enunciat { font-size:14px; color:var(--ink); margin-bottom:14px; line-height:1.6; }
+.ex-enunciat code { font-family:'JetBrains Mono',monospace; font-size:12px; background:var(--accent-bg); padding:1px 6px; border-radius:3px; color:var(--accent); }
+.ri-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 15px; border:1.5px solid var(--accent-bdr); border-radius:var(--r-sm); background:var(--accent-bg); color:var(--accent); cursor:pointer; font-size:12px; font-family:'DM Sans',sans-serif; font-weight:600; transition:background .12s,color .12s,border-color .12s; }
+.ri-btn:hover { background:var(--accent-mid); color:#fff; border-color:var(--accent-mid); }
+.ri-ans { display:none; margin-top:10px; padding:16px 18px; background:var(--accent-bg); border-radius:var(--r-sm); }
+.ri-ans.show { display:block; }
+.ri-ans-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-mid); margin-bottom:8px; }
+.ri-note { font-size:13px; color:var(--ink-2); margin-top:10px; line-height:1.55; }
+.sql-out { font-family:'JetBrains Mono',monospace; font-size:13px; background:var(--code-bg); color:var(--code-text); padding:16px 20px; border-radius:var(--r-sm); line-height:1.8; white-space:pre; display:block; overflow-x:auto; }
+.site-foot { border-top:1px solid var(--border); padding:20px 24px; margin-top:48px; }
+.foot-inner { max-width:900px; margin:0 auto; display:flex; justify-content:space-between; font-size:12px; color:var(--ink-3); flex-wrap:wrap; gap:8px; }
+.kw { color:#fbbf24; font-weight:500; }
+.fn { color:#a78bfa; }
+.str { color:#4ade80; }
+.num { color:#f472b6; }
+.cmt { color:#64748b; font-style:italic; }
+.sec-title { font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--ink); margin:8px 0 20px; padding-bottom:10px; border-bottom:1.5px solid var(--border); }
+.exercise + .sec-title { margin-top:40px; }
+.ri-text { font-size:14px; color:var(--ink); line-height:1.65; background:var(--card); border:1px solid var(--accent-bdr); border-radius:var(--r-sm); padding:14px 18px; }
+.ex-enunciat ul { font-size:14px; }
+.ri-note code, .ri-text code { font-family:'JetBrains Mono',monospace; font-size:12px; }
+.typ { color:#38bdf8; }
+.sec-intro { font-size:14px; color:var(--ink-2); margin:-8px 0 22px; }
+.sub-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-mid); margin:28px 0 16px; }
+.ex-enunciat .wl { margin-bottom:6px; overflow-wrap:anywhere; }
+.ex-enunciat .wl.l1 { padding-left:16px; } .ex-enunciat .wl.l2 { padding-left:34px; } .ex-enunciat .wl.l3 { padding-left:52px; }
+.ex-enunciat .wl.bul::before { content:'•'; color:var(--accent-mid); margin-right:8px; }
+.wpre { font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#f5f5f4; color:var(--ink); border:1px solid var(--border); padding:12px 16px; border-radius:var(--r-sm); line-height:1.6; white-space:pre; overflow-x:auto; margin:8px 0 12px; }
+.wfig { margin:10px 0 14px; }
+.wfig img { width:100%; height:auto; border:1px solid var(--border); border-radius:var(--r-sm); background:#fff; display:block; }
+.ri-text ul { margin:8px 0 0 20px; }
+.ri-text li { margin-bottom:4px; }
+.ex-head > div:last-child { min-width:0; }
+</style>
+</head>
+<body>
+<div class="merce-top"></div>
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="M0484_Solucions.html"><span class="brand-mark">La Mercè</span><span class="brand-sub">Formació Professional</span></a>
+    <div class="head-course">MP0484 · Bases de dades · DAW</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="sol-header">
+    <div style="margin-bottom:14px">
+      <a class="back-link" href="AEA3_PLSQL_solucions.html">&#8592; Tornar a l'índex de l'AEA3</a>
+    </div>
+    <span class="badge b-sol">SOLUCIONS</span>
+    <h1 class="sol-title" style="margin-top:10px">Tema 2 — SQL dins de PL/SQL</h1>
+    <p class="sol-sub">Conceptes fonamentals · SELECT INTO · INSERT · UPDATE · DELETE · SQL%ROWCOUNT · variables de substitució · Oracle PL/SQL</p>
+  </div>
+  <div id="ex-body"></div>
+</div>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>Institut La Mercè · Formació Professional</span>
+    <span>Cicle DAW · MP0484 Bases de dades · Curs 2025&#8211;2026</span>
+  </div>
+</footer>
+
+<script>
+function cPL(src){
+  var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  return src.split(/(\/\*[\s\S]*?\*\/|--[^\n]*|'[^'\n]*')/).map(function(t,i){
+    if(i%2) return (t.charAt(0)==="'") ? '<span class="str">'+esc(t)+'</span>' : '<span class="cmt">'+esc(t)+'</span>';
+    t=esc(t);
+    t=t.replace(/\b(\d+\.?\d*)\b/g,'<span class="num">$1</span>');
+    t=t.replace(/\b(DECLARE|BEGIN|END|EXCEPTION|IS|AS|RETURN|CREATE\s+OR\s+REPLACE|CREATE|PROCEDURE|FUNCTION|PACKAGE\s+BODY|PACKAGE|TRIGGER|CURSOR|TYPE|RECORD|TABLE|INDEX\s+BY|IF|THEN|ELSIF|ELSE|CASE|WHEN|LOOP|EXIT|WHILE|FOR|IN|REVERSE|RAISE|RAISE_APPLICATION_ERROR|PRAGMA|EXCEPTION_INIT|SELECT|DISTINCT|FROM|WHERE|JOIN|ON|ORDER\s+BY|AND|OR|NOT|BETWEEN|INTO|INSERT|UPDATE|DELETE|SET|VALUES|COMMIT|ROLLBACK|NULL|TRUE|FALSE|BEFORE|AFTER|INSTEAD\s+OF|EACH|ROW|OF|OPEN|FETCH|CLOSE|EXECUTE|DROP|ALTER|ADD|CONSTANT|DEFAULT|OUT|CALL|VARIABLE|PRINT|SERVEROUTPUT|GRANT|DIRECTORY|EXISTS|DESC)\b/gi,'<span class="kw">$1</span>');
+    t=t.replace(/(%TYPE|%ROWTYPE|%FOUND|%NOTFOUND|%ROWCOUNT|%ISOPEN)\b|\b(VARCHAR2|NUMBER|DATE|BOOLEAN|PLS_INTEGER|BINARY_INTEGER)\b/gi,function(m){return '<span class="typ">'+m+'</span>';});
+    t=t.replace(/\b(DBMS_OUTPUT\.PUT_LINE|UTL_FILE\.[A-Z_]+|SQLERRM|SQLCODE|NVL|TO_CHAR|TO_NUMBER|SYSDATE|ROUND|TRUNC|UPPER|SUBSTR|COUNT|AVG|MAX|RPAD|LPAD|NEXTVAL)\b/gi,'<span class="fn">$1</span>');
+    return t;
+  }).join('');
+}
+function reveal(btn,id){
+  document.getElementById(id).classList.add('show');
+  btn.style.display='none';
+}
+function openFromHash(){
+  var hash=location.hash.slice(1);
+  if(!hash) return;
+  var target=document.getElementById(hash);
+  if(!target) return;
+  var btn=target.querySelector('.ri-btn');
+  var ans=target.querySelector('.ri-ans');
+  if(btn && ans){ ans.classList.add('show'); btn.style.display='none'; }
+  setTimeout(function(){ target.scrollIntoView({behavior:'smooth',block:'start'}); },150);
+}
+window.addEventListener('load', openFromHash);
+window.addEventListener('hashchange', openFromHash);
+
+var EXDATA = [
+ {
+  "sec": "Interacció amb Oracle Server",
+  "n": 1,
+  "txt": "<p class=\"wl\">Crea un bloc PL/SQL que seleccioni l'identificador de departament superior en la taula departments i l'emmagatzemi en la variable v_max_deptno. Mostra l'identificador de departament superior.</p>\n<p class=\"wl l1\">a) Declara una variable v_max_deptno de tipus NUMBER en la secció de declaracions.</p>\n<p class=\"wl l1\">b) Inicia la secció executable amb les paraules BEGIN e inclou una sentència SELECT per recupera el valor màxim de department_id de la taula departments.</p>\n<p class=\"wl l1\">c) Mostra v_max_deptno i finalitza el bloc executable.</p>\n<p class=\"wl l1\">d) Executa i guarda el script lab_04-01_soln.sql. La sortida és la següent:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_IOS_5.png\" alt=\"Interacció Oracle Server\" style=\"max-width:400px\" loading=\"lazy\"></figure>",
+  "intro": "<p class=\"wl l0\">En aquesta pràctica utilitzarà codi PL/SQL per interactuar amb Oracle Server.</p>",
+  "sol": "SET SERVEROUTPUT ON\n\nDECLARE\n  v_max_deptno  NUMBER;\nBEGIN\n  SELECT MAX(department_id)\n  INTO   v_max_deptno\n  FROM   departments;\n\n  DBMS_OUTPUT.PUT_LINE('The maximum department_id is : ' || v_max_deptno);\nEND;\n/",
+  "note": "Una funció de grup sense <code>GROUP BY</code> sempre retorna exactament una fila, per tant el <code>SELECT ... INTO</code> no pot donar <code>NO_DATA_FOUND</code> ni <code>TOO_MANY_ROWS</code>."
+ },
+ {
+  "sec": "Interacció amb Oracle Server",
+  "n": 2,
+  "txt": "<p class=\"wl\">Modifica el bloc PL/SQL creat en el pas 1 per afegir un nou departament en la taula departments.</p>\n<p class=\"wl l1\">a) Carrega el script lab_04_01_soln.sql. Declara dues variables:</p>\n<p class=\"wl l2\">v_dept_name de tipus departments.department_name i v_dept_id de tipo NUMBER</p>\n<p class=\"wl l2\">Assigna 'Eduction' a v_dept_name en la secció de declaracions.</p>\n<p class=\"wl l1\">b) Ja has recuperat el número de departament superior actual de la taula departments. Suma-li 10 i assigna-li el resultat a v_dept_id.</p>\n<p class=\"wl l1\">c) Inclou una sentència INSERT per insertar dades en les columnes department_name, department_id y location_id de la taula departments.</p>\n<p class=\"wl l1\">Utilitza valors en dept_name i dept_id per a department_name i department_id, respectivament, i utilitza NULL per a location_id.</p>\n<p class=\"wl l1\">d) Utilitza l'atribut SQL SQL%ROWCOUNT per mostrar el número de files que es veuen afectades.</p>\n<p class=\"wl l1\">e) Executa una sentència SELECT per comprovar si s'ha afegit el nou departament. Acaba el bloc PL/SQL amb \"/\" e inclou una sentència SELECT en el script.</p>\n<p class=\"wl l1\">f) Executa i guarda el script com lab_04_02_soln.sql. La sortida d'exemple és la següent:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_IOS_6.png\" alt=\"Interacció Oracle Server\" style=\"max-width:600px\" loading=\"lazy\"></figure>",
+  "sol": "SET SERVEROUTPUT ON\n\nDECLARE\n  v_max_deptno  NUMBER;\n  v_dept_name   departments.department_name%TYPE := 'Education';\n  v_dept_id     NUMBER;\nBEGIN\n  SELECT MAX(department_id)\n  INTO   v_max_deptno\n  FROM   departments;\n\n  v_dept_id := v_max_deptno + 10;\n\n  INSERT INTO departments (department_id, department_name, location_id)\n  VALUES (v_dept_id, v_dept_name, NULL);\n\n  DBMS_OUTPUT.PUT_LINE('SQL%ROWCOUNT gives ' || SQL%ROWCOUNT);\nEND;\n/\nSELECT *\nFROM   departments\nWHERE  department_name = 'Education';",
+  "note": "Amb les dades originals d'HR el departament màxim és el 270, per tant el nou és el <strong>280</strong>. <code>SQL%ROWCOUNT</code> és un atribut del cursor implícit: el nombre de files afectades per l'última sentència DML (aquí, 1). L'enunciat diu «Eduction», que és un error de tecleig."
+ },
+ {
+  "sec": "Interacció amb Oracle Server",
+  "n": 3,
+  "txt": "<p class=\"wl\">En el pas 2, defineix location_id en NULL. Crea un bloc PL/SQL que actualitzi location_id a 3000 per al nou departament.</p>\n<p class=\"wl l1\">a) Inicia el bloc executable amb la paraula clau BEGIN. Inclou la sentència UPDATE per definir location_id en 3000 per al nou departament.</p>\n<p class=\"wl l1\">b) Acaba el bloc executable en la paraula clau END. Acaba el bloc PL/SQL amb \"/\" e inclou una sentència SELECT per mostrar el departament que ha actualitzat.</p>\n<p class=\"wl l1\">c) Inclou una sentència DELETE per suprimir el departament agregat.</p>\n<p class=\"wl l1\">d) Executa i guarda el script com lab_04_03_soln.sql. La sortida de l'exemple és la següent:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_IOS_7.png\" alt=\"Interacció Oracle Server\" style=\"max-width:600px\" loading=\"lazy\"></figure>",
+  "sol": "BEGIN\n  UPDATE departments\n  SET    location_id = 3000\n  WHERE  department_id = 280;\nEND;\n/\nSELECT *\nFROM   departments\nWHERE  department_id = 280;\n\nDELETE FROM departments\nWHERE  department_id = 280;",
+  "note": "La ubicació 3000 existeix a <code>LOCATIONS</code>, per tant no hi ha cap error de clau forana. El <code>DELETE</code> va fora del bloc, després de comprovar l'actualització."
+ },
+ {
+  "sec": "Interacció amb Oracle Server",
+  "n": 1,
+  "txt": "<p class=\"wl\">Crea la taula descrita a continuació:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_IOS_1.png\" alt=\"Interacció Oracle Server\" style=\"max-width:600px\" loading=\"lazy\"></figure>\n<pre class=\"wpre\">CREATE TABLE TEMP(\n  NUM_STORE NUMBER(7,2),\n  CHAR_STORE VARCHAR2(35),\n  DATE_STORE DATE);</pre>",
+  "intro": "<p class=\"wl l0\">Per a aquest exercici, es necessita una taula temporal per emmagatzemar els resultats.</p>",
+  "sub": "Addicionals · Exercici 1",
+  "sol": "CREATE TABLE temp (\n  num_store   NUMBER(7,2),\n  char_store  VARCHAR2(35),\n  date_store  DATE);"
+ },
+ {
+  "sec": "Interacció amb Oracle Server",
+  "n": 2,
+  "txt": "<p class=\"wl\">Escriu un bloc PL/SQL que realitzi les següents accions:</p>\n<p class=\"wl l1\">a) Declara dues variables i assigna el següents valors a aquestes variables:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_IOS_2.png\" alt=\"Interacció Oracle Server\" style=\"max-width:600px\" loading=\"lazy\"></figure>\n<p class=\"wl l1\">b) Emmagatzema els valors d'aquestes variables en les columnes adients de la tabla TEMP.</p>",
+  "sub": "Addicionals · Exercici 1",
+  "sol": "DECLARE\n  v_message       VARCHAR2(35) := 'This is my first PL/SQL program';\n  v_date_written  DATE := SYSDATE;\nBEGIN\n  INSERT INTO temp (char_store, date_store)\n  VALUES (v_message, v_date_written);\n  COMMIT;\nEND;\n/",
+  "note": "La columna <code>NUM_STORE</code> no s'informa i queda a <code>NULL</code>."
+ },
+ {
+  "sec": "Interacció amb Oracle Server",
+  "n": 3,
+  "txt": "<p class=\"wl\">Verifica els resultats consultant la taula TEMP. La sortida resultant ha de ser com la següent:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_IOS_3.png\" alt=\"Interacció Oracle Server\" style=\"max-width:600px\" loading=\"lazy\"></figure>",
+  "sub": "Addicionals · Exercici 1",
+  "sol": "SELECT *\nFROM   temp;"
+ },
+ {
+  "sec": "Interacció amb Oracle Server",
+  "n": 1,
+  "txt": "<p class=\"wl\">Escriu un bloc PL/SQL per determinar el nombre d'empleats que treballen en un determinat departament. El bloc PL/SQL haurà de:</p>\n<p class=\"wl l1 bul\">Utilitzar una variable de substitució per emmagatzemar un número de departament</p>\n<p class=\"wl l1 bul\">Imprimir el nombre de persones que treballen en el departament especificat</p>",
+  "intro": "<p class=\"wl l0\">En aquest exercici, utilitzaràs dades de la taula employees.</p>",
+  "sub": "Addicionals · Exercici 1 · Exercici 2",
+  "sol": "SET SERVEROUTPUT ON\n\nDECLARE\n  v_deptno  departments.department_id%TYPE := &p_deptno;\n  v_count   NUMBER;\nBEGIN\n  SELECT COUNT(*)\n  INTO   v_count\n  FROM   employees\n  WHERE  department_id = v_deptno;\n\n  DBMS_OUTPUT.PUT_LINE(v_count || ' employee(s) work for department number ' || v_deptno);\nEND;\n/",
+  "note": "<code>&amp;p_deptno</code> és una variable de substitució: el client demana el valor i el substitueix al text del bloc abans d'enviar-lo al servidor."
+ },
+ {
+  "sec": "Interacció amb Oracle Server",
+  "n": 2,
+  "txt": "<p class=\"wl\">Quan s'execute el bloc , apareixerà una finestra de variable de substitució. Introdueix un número de departament vàlid i fes clic en OK. La sortida resultant haurà de tenir un aspecte similar al següent:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_IOS_4.png\" alt=\"Interacció Oracle Server\" style=\"max-width:600px\" loading=\"lazy\"></figure>",
+  "sub": "Addicionals · Exercici 1 · Exercici 2",
+  "text": "En executar el bloc apareix la finestra per entrar <code>p_deptno</code>. Per exemple, amb el departament <strong>30</strong> la sortida és:\n<pre class=\"wpre\">anonymous block completed\n6 employee(s) work for department number 30</pre>\nSi s'entra un departament que no existeix, el resultat és 0 empleats (<code>COUNT</code> no dona error)."
+ }
+];
+
+var TOPIC = 'aea3t2';
+var lastSec = null, lastSub = null;
+
+EXDATA.forEach(function(ex, k) {
+  var c = document.getElementById('ex-body');
+  if (ex.sec !== lastSec) {
+    var h = document.createElement('h2');
+    h.className = 'sec-title';
+    h.textContent = ex.sec;
+    c.appendChild(h);
+    lastSec = ex.sec; lastSub = null;
+  }
+  if (ex.sub && ex.sub !== lastSub) {
+    var h3 = document.createElement('h3');
+    h3.className = 'sub-title';
+    h3.textContent = ex.sub;
+    c.appendChild(h3);
+    lastSub = ex.sub;
+  }
+  if (ex.intro) {
+    var p = document.createElement('div');
+    p.className = 'sec-intro';
+    p.innerHTML = ex.intro;
+    c.appendChild(p);
+  }
+  var id = k + 1;
+  var div = document.createElement('div');
+  div.className = 'exercise';
+  div.id = TOPIC + '-ex' + id;
+  var note = ex.note ? '<div class="ri-note">'+ex.note+'</div>' : '';
+  var ansId = 'ans_' + TOPIC + '_' + id;
+  var sqlId = 'sql_' + TOPIC + '_' + id;
+  div.innerHTML =
+    '<div class="ex-head">' +
+      '<div class="ex-num">' + ex.n + '</div>' +
+      '<div><div class="ex-name">Exercici ' + ex.n + '</div></div>' +
+    '</div>' +
+    '<div class="ex-enunciat">' + ex.txt + '</div>' +
+    '<button class="ri-btn" onclick="reveal(this,\'' + ansId + '\')">&#9654; Veure soluci&#243;</button>' +
+    '<div class="ri-ans" id="' + ansId + '">' +
+      '<div class="ri-ans-label">Soluci&#243;</div>' +
+      (ex.sol ? '<code class="sql-out" id="' + sqlId + '"></code>' : '<div class="ri-text">' + ex.text + '</div>') +
+      note +
+    '</div>';
+  c.appendChild(div);
+  var sqlEl = document.getElementById(sqlId);
+  if (sqlEl) sqlEl.innerHTML = cPL(ex.sol);
+});
+</script>
+</body>
+</html>

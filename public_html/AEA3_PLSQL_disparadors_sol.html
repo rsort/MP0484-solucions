@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solucions — Disparadors (TRIGGER) · AEA3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#f7f5f0; --card:#ffffff; --ink:#1c1917; --ink-2:#57534e; --ink-3:#a8a29e;
+  --border:#e7e5e4; --accent:#9a3412; --accent-mid:#c2410c; --accent-bg:#fff7ed; --accent-bdr:#fed7aa;
+  --blue:#1e40af; --blue-bg:#eff6ff; --blue-bdr:#bfdbfe;
+  --green:#166534; --green-bg:#f0fdf4; --green-bdr:#bbf7d0;
+  --red:#991b1b; --red-bg:#fef2f2; --red-bdr:#fecaca;
+  --code-bg:#1e293b; --code-text:#e2e8f0; --r:10px; --r-sm:6px;
+}
+body { font-family:'DM Sans',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px; }
+.merce-top { height:5px; background:linear-gradient(90deg,#9a3412 0%,#c2410c 50%,#9a3412 100%); }
+.site-head { background:var(--card); border-bottom:1px solid var(--border); padding:0 24px; }
+.head-inner { max-width:900px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:56px; }
+.brand { text-decoration:none; display:flex; flex-direction:column; }
+.brand-mark { font-family:'DM Serif Display',serif; font-size:1.1rem; color:var(--ink); }
+.brand-sub { font-size:11px; color:var(--ink-3); letter-spacing:.04em; }
+.head-course { font-size:13px; color:var(--ink-2); }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 80px; }
+.sol-header { margin-bottom:36px; padding-bottom:24px; border-bottom:1.5px solid var(--border); }
+.sol-title { font-family:'DM Serif Display',Georgia,serif; font-size:2rem; margin-bottom:6px; }
+.sol-sub { font-size:14px; color:var(--ink-2); margin-bottom:14px; }
+.badge { font-size:11px; font-weight:600; padding:3px 11px; border-radius:20px; letter-spacing:.05em; text-transform:uppercase; display:inline-block; }
+.b-sol { background:#1e40af; color:#fff; }
+.back-link { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--accent); text-decoration:none; padding:7px 14px; border:1.5px solid var(--accent-bdr); border-radius:var(--r-sm); background:var(--accent-bg); transition:background .12s; }
+.back-link:hover { background:var(--accent-mid); color:#fff; border-color:var(--accent-mid); }
+.exercise { margin-bottom:32px; padding-bottom:32px; border-bottom:1px solid var(--border); scroll-margin-top:20px; }
+.exercise:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+.ex-head { display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; }
+.ex-num { min-width:30px; height:30px; background:var(--accent-mid); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; flex-shrink:0; }
+.ex-name { font-weight:600; font-size:15px; color:var(--ink); }
+.ex-enunciat { font-size:14px; color:var(--ink); margin-bottom:14px; line-height:1.6; }
+.ex-enunciat code { font-family:'JetBrains Mono',monospace; font-size:12px; background:var(--accent-bg); padding:1px 6px; border-radius:3px; color:var(--accent); }
+.ri-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 15px; border:1.5px solid var(--accent-bdr); border-radius:var(--r-sm); background:var(--accent-bg); color:var(--accent); cursor:pointer; font-size:12px; font-family:'DM Sans',sans-serif; font-weight:600; transition:background .12s,color .12s,border-color .12s; }
+.ri-btn:hover { background:var(--accent-mid); color:#fff; border-color:var(--accent-mid); }
+.ri-ans { display:none; margin-top:10px; padding:16px 18px; background:var(--accent-bg); border-radius:var(--r-sm); }
+.ri-ans.show { display:block; }
+.ri-ans-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-mid); margin-bottom:8px; }
+.ri-note { font-size:13px; color:var(--ink-2); margin-top:10px; line-height:1.55; }
+.sql-out { font-family:'JetBrains Mono',monospace; font-size:13px; background:var(--code-bg); color:var(--code-text); padding:16px 20px; border-radius:var(--r-sm); line-height:1.8; white-space:pre; display:block; overflow-x:auto; }
+.site-foot { border-top:1px solid var(--border); padding:20px 24px; margin-top:48px; }
+.foot-inner { max-width:900px; margin:0 auto; display:flex; justify-content:space-between; font-size:12px; color:var(--ink-3); flex-wrap:wrap; gap:8px; }
+.kw { color:#fbbf24; font-weight:500; }
+.fn { color:#a78bfa; }
+.str { color:#4ade80; }
+.num { color:#f472b6; }
+.cmt { color:#64748b; font-style:italic; }
+.sec-title { font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--ink); margin:8px 0 20px; padding-bottom:10px; border-bottom:1.5px solid var(--border); }
+.exercise + .sec-title { margin-top:40px; }
+.ri-text { font-size:14px; color:var(--ink); line-height:1.65; background:var(--card); border:1px solid var(--accent-bdr); border-radius:var(--r-sm); padding:14px 18px; }
+.ex-enunciat ul { font-size:14px; }
+.ri-note code, .ri-text code { font-family:'JetBrains Mono',monospace; font-size:12px; }
+.typ { color:#38bdf8; }
+.sec-intro { font-size:14px; color:var(--ink-2); margin:-8px 0 22px; }
+.sub-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-mid); margin:28px 0 16px; }
+.ex-enunciat .wl { margin-bottom:6px; overflow-wrap:anywhere; }
+.ex-enunciat .wl.l1 { padding-left:16px; } .ex-enunciat .wl.l2 { padding-left:34px; } .ex-enunciat .wl.l3 { padding-left:52px; }
+.ex-enunciat .wl.bul::before { content:'•'; color:var(--accent-mid); margin-right:8px; }
+.wpre { font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#f5f5f4; color:var(--ink); border:1px solid var(--border); padding:12px 16px; border-radius:var(--r-sm); line-height:1.6; white-space:pre; overflow-x:auto; margin:8px 0 12px; }
+.wfig { margin:10px 0 14px; }
+.wfig img { width:100%; height:auto; border:1px solid var(--border); border-radius:var(--r-sm); background:#fff; display:block; }
+.ri-text ul { margin:8px 0 0 20px; }
+.ri-text li { margin-bottom:4px; }
+.ex-head > div:last-child { min-width:0; }
+</style>
+</head>
+<body>
+<div class="merce-top"></div>
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="M0484_Solucions.html"><span class="brand-mark">La Mercè</span><span class="brand-sub">Formació Professional</span></a>
+    <div class="head-course">MP0484 · Bases de dades · DAW</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="sol-header">
+    <div style="margin-bottom:14px">
+      <a class="back-link" href="AEA3_PLSQL_solucions.html">&#8592; Tornar a l'índex de l'AEA3</a>
+    </div>
+    <span class="badge b-sol">SOLUCIONS</span>
+    <h1 class="sol-title" style="margin-top:10px">Tema 9 — Disparadors (TRIGGER)</h1>
+    <p class="sol-sub">Desenvolupament d&#x27;unitats de programa · BEFORE / AFTER · fila i sentència · WHEN · taules mutants · Oracle PL/SQL</p>
+  </div>
+  <div id="ex-body"></div>
+</div>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>Institut La Mercè · Formació Professional</span>
+    <span>Cicle DAW · MP0484 Bases de dades · Curs 2025&#8211;2026</span>
+  </div>
+</footer>
+
+<script>
+function cPL(src){
+  var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  return src.split(/(\/\*[\s\S]*?\*\/|--[^\n]*|'[^'\n]*')/).map(function(t,i){
+    if(i%2) return (t.charAt(0)==="'") ? '<span class="str">'+esc(t)+'</span>' : '<span class="cmt">'+esc(t)+'</span>';
+    t=esc(t);
+    t=t.replace(/\b(\d+\.?\d*)\b/g,'<span class="num">$1</span>');
+    t=t.replace(/\b(DECLARE|BEGIN|END|EXCEPTION|IS|AS|RETURN|CREATE\s+OR\s+REPLACE|CREATE|PROCEDURE|FUNCTION|PACKAGE\s+BODY|PACKAGE|TRIGGER|CURSOR|TYPE|RECORD|TABLE|INDEX\s+BY|IF|THEN|ELSIF|ELSE|CASE|WHEN|LOOP|EXIT|WHILE|FOR|IN|REVERSE|RAISE|RAISE_APPLICATION_ERROR|PRAGMA|EXCEPTION_INIT|SELECT|DISTINCT|FROM|WHERE|JOIN|ON|ORDER\s+BY|AND|OR|NOT|BETWEEN|INTO|INSERT|UPDATE|DELETE|SET|VALUES|COMMIT|ROLLBACK|NULL|TRUE|FALSE|BEFORE|AFTER|INSTEAD\s+OF|EACH|ROW|OF|OPEN|FETCH|CLOSE|EXECUTE|DROP|ALTER|ADD|CONSTANT|DEFAULT|OUT|CALL|VARIABLE|PRINT|SERVEROUTPUT|GRANT|DIRECTORY|EXISTS|DESC)\b/gi,'<span class="kw">$1</span>');
+    t=t.replace(/(%TYPE|%ROWTYPE|%FOUND|%NOTFOUND|%ROWCOUNT|%ISOPEN)\b|\b(VARCHAR2|NUMBER|DATE|BOOLEAN|PLS_INTEGER|BINARY_INTEGER)\b/gi,function(m){return '<span class="typ">'+m+'</span>';});
+    t=t.replace(/\b(DBMS_OUTPUT\.PUT_LINE|UTL_FILE\.[A-Z_]+|SQLERRM|SQLCODE|NVL|TO_CHAR|TO_NUMBER|SYSDATE|ROUND|TRUNC|UPPER|SUBSTR|COUNT|AVG|MAX|RPAD|LPAD|NEXTVAL)\b/gi,'<span class="fn">$1</span>');
+    return t;
+  }).join('');
+}
+function reveal(btn,id){
+  document.getElementById(id).classList.add('show');
+  btn.style.display='none';
+}
+function openFromHash(){
+  var hash=location.hash.slice(1);
+  if(!hash) return;
+  var target=document.getElementById(hash);
+  if(!target) return;
+  var btn=target.querySelector('.ri-btn');
+  var ans=target.querySelector('.ri-ans');
+  if(btn && ans){ ans.classList.add('show'); btn.style.display='none'; }
+  setTimeout(function(){ target.scrollIntoView({behavior:'smooth',block:'start'}); },150);
+}
+window.addEventListener('load', openFromHash);
+window.addEventListener('hashchange', openFromHash);
+
+var EXDATA = [
+ {
+  "sec": "Creació de disparadors",
+  "n": 1,
+  "txt": "<p class=\"wl\">Les files de la taula JOBS emmagatzemen  els salaris mínims i màxims permesos per als diferents valors de JOB_ID. Escriu un codi per garantir que el salari dels empleats estigui dins del rang permés pel seu tipus de treball, per a operacions de inserció i actualització.</p>\n<p class=\"wl l1\">a) Crea un procediment anomenat CHECK_SALARY, de la següent forma:</p>\n<p class=\"wl l2\">i) El procediment accepta dos paràmetres, un per a la cadena de l'identificador de treball del empleat i l'altre per al salari.</p>\n<p class=\"wl l2\">ii) El procediment utilitza l'identificador de treball per a determinar el salari mínim i màxim per al treball especificat.</p>\n<p class=\"wl l2\">iii) Si el paràmetre del salari, mínim i màxim inclosos, no es troba dins del rang de salaris, apareixerà una excepció d'aplicació amb el missatge “Invalid salary &lt;sal&gt;. Salaries for job &lt;jobid&gt; must be between &lt;min&gt; and &lt;max&gt;.” Substitueix els diferents elements del missatge per els valors que proporcionen els paràmetres i les variables omplerts amb consultes. Guarda l'arxiu.</p>\n<p class=\"wl l1\">b) Crea un disparador anomenat CHECK_SALARY_TRG en la taula EMPLOYEES que arranqui davant d'una operació INSERT o UPDATE en cada fila:</p>\n<p class=\"wl l2\">i) El disparador ha de cridar al procediment CHECK_SALARY per executar la lògica de negoci.</p>\n<p class=\"wl l2\">ii) El disparador ha de transferir el nou identificador de treball i salari als paràmetres de procediment.</p>",
+  "intro": "<p class=\"wl l0\">En aquesta pràctica, crearàs disparadors de sentencia i de fila. També crearàs procediments que es cridaran des de els disparadors.</p>",
+  "sol": "CREATE OR REPLACE PROCEDURE check_salary (\n  p_the_job     VARCHAR2,\n  p_the_salary  NUMBER) IS\n  v_minsal  jobs.min_salary%TYPE;\n  v_maxsal  jobs.max_salary%TYPE;\nBEGIN\n  SELECT min_salary, max_salary\n  INTO   v_minsal, v_maxsal\n  FROM   jobs\n  WHERE  job_id = UPPER(p_the_job);\n\n  IF p_the_salary NOT BETWEEN v_minsal AND v_maxsal THEN\n    RAISE_APPLICATION_ERROR(-20100,\n      'Invalid salary $' || p_the_salary || '. ' ||\n      'Salaries for job ' || p_the_job ||\n      ' must be between $' || v_minsal || ' and $' || v_maxsal);\n  END IF;\nEND check_salary;\n/\n\nCREATE OR REPLACE TRIGGER check_salary_trg\nBEFORE INSERT OR UPDATE OF job_id, salary ON employees\nFOR EACH ROW\nBEGIN\n  check_salary(:NEW.job_id, :NEW.salary);\nEND;\n/",
+  "note": "És un disparador de <strong>fila</strong> (<code>FOR EACH ROW</code>) perquè ha de comprovar els valors nous de cada empleat amb <code>:NEW</code>. Posar la lògica en un procediment permet reutilitzar-la."
+ },
+ {
+  "sec": "Creació de disparadors",
+  "n": 2,
+  "txt": "<p class=\"wl\">Prova el disparador CHECK_SAL_TRG utilitzant els següents casos:</p>\n<p class=\"wl l1\">a) Utilitza el procediment EMP_PKG.ADD_EMPLOYEE per afegir a la empleada Eleanor Beh al departament 30. Què succeeix? ¿Per què?</p>\n<p class=\"wl l1\">b) Actualitza el salari de l'empleat 115 a 2.000 dòlars. En un altre operació d'actualització, canvia l'identificador de treball de l'empleat a HR_REP. Què succeeix en cada cas?</p>\n<p class=\"wl l1\">c) Actualitza el salari de l'empleat 115 a 2.800 dòlars. Què succeeix?</p>",
+  "sol": "-- a)\nEXECUTE emp_pkg.add_employee('Eleanor', 'Beh', 30)\n\n-- b)\nUPDATE employees\nSET    salary = 2000\nWHERE  employee_id = 115;\n\nUPDATE employees\nSET    job_id = 'HR_REP'\nWHERE  employee_id = 115;\n\n-- c)\nUPDATE employees\nSET    salary = 2800\nWHERE  employee_id = 115;",
+  "note": "<strong>a)</strong> Falla: <code>add_employee</code> posa per defecte el treball <code>SA_REP</code> amb salari 1000, i el rang de <code>SA_REP</code> és 6000–12008 (ORA-20100). <strong>b)</strong> Fallen totes dues: l'empleat 115 (Khoo) és <code>PU_CLERK</code> (2500–5500) i 2000 queda per sota; amb <code>HR_REP</code> (4000–9000) el seu salari actual, 3100, queda fora del rang. <strong>c)</strong> Funciona: 2800 és dins del rang de <code>PU_CLERK</code>."
+ },
+ {
+  "sec": "Creació de disparadors",
+  "n": 3,
+  "txt": "<p class=\"wl\">Actualitza el disparador CHECK_SALARY_TRG per a que arranqui només quan els valors de l'identificador de treball o el salari hagin canviat en realitat.</p>\n<p class=\"wl l1\">a) Implanta la regla de negoci utilizant una clàusula WHEN per comprovar si els valors JOB_ID o SALARY han canviat.</p>\n<p class=\"wl l1\"><strong>Nota:</strong> assegurat de que la condició manega NULL en els valors de OLD.column_name si es realitza una operació INSERT; si no es així, la operació d'inserció fallarà.</p>\n<p class=\"wl l1\">b) Comprova el disparador executant el procediment EMP_PKG.ADD_EMPLOYEE amb els següents valors de paràmetroes:</p>\n<p class=\"wl l2\">- p_first_name: 'Eleanor'</p>\n<p class=\"wl l2\">- p_last name: 'Beh'</p>\n<p class=\"wl l2\">- p_Email: 'EBEH'</p>\n<p class=\"wl l2\">- p_Job: 'IT_PROG'</p>\n<p class=\"wl l2\">- p_Sal: 5000</p>\n<p class=\"wl l1\">c) Actualitza als empleats amb un treball IT_PROG incrementant el seu salari en 2.000 dòlars. Què succeïx?</p>\n<p class=\"wl l1\">d) Actualitza a 9.000 dòlars el salari de Eleanor Beh.</p>\n<p class=\"wl l1\"><strong>Indicació:</strong> utilitza una sentencia UPDATE amb una subconsulta en la clàusula WHERE.  Què succeïx?</p>\n<p class=\"wl l1\">e) Canvia el treball de Eleanor Beh a ST_MAN utilitzant un altre sentencia UPDATE amb una subconsulta.  Què succeïx?</p>",
+  "sol": "CREATE OR REPLACE TRIGGER check_salary_trg\nBEFORE INSERT OR UPDATE OF job_id, salary ON employees\nFOR EACH ROW\nWHEN (NEW.job_id <> NVL(OLD.job_id, '?') OR\n      NEW.salary <> NVL(OLD.salary, 0))\nBEGIN\n  check_salary(:NEW.job_id, :NEW.salary);\nEND;\n/\n\n-- b)\nBEGIN\n  emp_pkg.add_employee(p_first_name => 'Eleanor', p_last_name => 'Beh',\n                       p_email => 'EBEH', p_job => 'IT_PROG', p_sal => 5000);\nEND;\n/\n\n-- c)\nUPDATE employees\nSET    salary = salary + 2000\nWHERE  job_id = 'IT_PROG';\n\n-- d)\nUPDATE employees\nSET    salary = 9000\nWHERE  employee_id = (SELECT employee_id\n                      FROM   employees\n                      WHERE  last_name = 'Beh');\n\n-- e)\nUPDATE employees\nSET    job_id = 'ST_MAN'\nWHERE  employee_id = (SELECT employee_id\n                      FROM   employees\n                      WHERE  last_name = 'Beh');",
+  "note": "A la clàusula <code>WHEN</code>, <code>NEW</code> i <code>OLD</code> van sense dos punts. En un <code>INSERT</code> els valors <code>OLD</code> són nuls: sense <code>NVL</code> la comparació no seria certa i el disparador no s'executaria. <strong>b)</strong> Funciona (rang <code>IT_PROG</code> 4000–10000). <strong>c)</strong> Falla tot l'<code>UPDATE</code>: Hunold passaria de 9000 a 11000. <strong>d)</strong> Funciona. <strong>e)</strong> Falla: <code>ST_MAN</code> té el rang 5500–8500 i el salari és 9000."
+ },
+ {
+  "sec": "Creació de disparadors",
+  "n": 4,
+  "txt": "<p class=\"wl\">Se't demana que evitis que es suprimeixi als empleats durant les hores laborables.</p>\n<p class=\"wl l1\">a) Escriu un disparador de sentencia anomenat DELETE_EMP_TRG en la taula EMPLOYEES per evitar que les files es suprimeixin durant hores laborables entre setmana, es a dir, de las 9:00 a.m. a las 6:00 p.m.</p>\n<p class=\"wl l1\">b) Intenta suprimir els empleats amb JOB_ID SA_REP que no estiguin assignats a un departamento.</p>\n<p class=\"wl l1\"><strong>Indicació:</strong> empleat Grant amb identificador 178.</p>",
+  "sol": "CREATE OR REPLACE TRIGGER delete_emp_trg\nBEFORE DELETE ON employees\nDECLARE\n  the_day   VARCHAR2(3) := TO_CHAR(SYSDATE, 'DY', 'NLS_DATE_LANGUAGE=ENGLISH');\n  the_hour  PLS_INTEGER := TO_NUMBER(TO_CHAR(SYSDATE, 'HH24'));\nBEGIN\n  IF the_hour BETWEEN 9 AND 17 AND the_day NOT IN ('SAT', 'SUN') THEN\n    RAISE_APPLICATION_ERROR(-20150,\n      'Employee records cannot be deleted during the business hours of 9AM and 6PM');\n  END IF;\nEND;\n/\n\nDELETE FROM employees\nWHERE  job_id = 'SA_REP'\nAND    department_id IS NULL;",
+  "note": "És un disparador de <strong>sentència</strong> (sense <code>FOR EACH ROW</code>): s'executa una sola vegada per <code>DELETE</code>, esborri les files que esborri. Entre setmana de 9 a 18 h el <code>DELETE</code> de Grant (178) falla; fora d'aquest horari s'executa (feu <code>ROLLBACK</code> després de provar-ho)."
+ },
+ {
+  "sec": "Creació de disparadors compostos, de DDL i d'events de base de dades",
+  "n": 1,
+  "txt": "<p class=\"wl\">Els empleats reben un augment de sou automàticament si el salari mínim d'un treball s'augmenta a un valor superior que els seus salaris actuals. Implanta aquest requisit amb un procediment empaquetat al que cridi el disparador de la taula JOBS. Quan intenta actualitzar el salari mínim en la tabla JOBS e intenta actualitzar els salaris dels empleats, el disparador CHECK_SALARY intenta llegir la taula JOBS, que està subjecta a canvis i obtindrà una excepció de taula mutant que es resol creant u nou paquet i disparadors addicionals.</p>\n<p class=\"wl l1\">a) Actualitza el paquet EMP_PKG (que vas actualitzà per última vegada en la pràctica 8), de la següent forma:</p>\n<p class=\"wl l2\">i) Agrega un procediment anomenat SET_SALARY, que actualitzi els salaris dels empleats.</p>\n<p class=\"wl l2\">ii) El procediment SET_SALARY accepta els dos paràmetres següents: el identificador de treball de aquells salaris que pot ser s'hagin d'actualitzar i el nou salari mínim per a l'identificador del treball.</p>\n<p class=\"wl l1\">b) Crea un disparador de fila anomenat UPD_MINSALARY_TRG en la taula JOBS, que cridi al procediment EMP_PKG.SET_SALARY quan el salari mínim de la taula JOBS s'actualitzi per a un identificador de treball especificat.</p>\n<p class=\"wl l1\">c) Escriu una consulta per mostrar l'identificador d'empleat, el cognom, l'identificador de treball, el salari actual i el salari mínim per als empleats que siguin programadors, es a dir, el seu JOB_ID es 'IT_PROG'. A continuació, actualitza el salari mínim en la taula JOBS per a augmentar-lo en 1.000 dòlars. Què succeïx?</p>",
+  "intro": "<p class=\"wl l0\">En aquesta pràctica, implantaràs una regla de negoci senzilla per garantir la integritat de les dades dels salaris dels empleats respecte al rang de salaris vàlids per als seus treballs. Crea un disparador per a aquesta regla. Durant aquest procés, els nous</p>\n<p class=\"wl l0\">disparadors donaran lloc a un efecte en cascada amb disparadors creats en la secció pràctica de la lliçó anterior. L'efecte en cascada originarà una excepció de taula mutant en la taula JOBS. A continuació, crea un paquet PL/SQL i disparadors addicionals per resoldre el problema de la taula mutant.</p>",
+  "sol": "-- a) Especificació d'EMP_PKG: afegiu\n  PROCEDURE set_salary (p_jobid IN VARCHAR2, p_min_salary IN NUMBER);\n\n-- a) Cos d'EMP_PKG: afegiu\n  PROCEDURE set_salary (p_jobid IN VARCHAR2, p_min_salary IN NUMBER) IS\n    CURSOR cur_emp IS\n      SELECT employee_id\n      FROM   employees\n      WHERE  job_id = p_jobid\n      AND    salary < p_min_salary;\n  BEGIN\n    FOR rec_emp IN cur_emp LOOP\n      UPDATE employees\n      SET    salary = p_min_salary\n      WHERE  employee_id = rec_emp.employee_id;\n    END LOOP;\n  END set_salary;\n\n-- b)\nCREATE OR REPLACE TRIGGER upd_minsalary_trg\nAFTER UPDATE OF min_salary ON jobs\nFOR EACH ROW\nBEGIN\n  emp_pkg.set_salary(:NEW.job_id, :NEW.min_salary);\nEND;\n/\n\n-- c)\nSELECT e.employee_id, e.last_name, e.job_id, e.salary, j.min_salary\nFROM   employees e JOIN jobs j ON (e.job_id = j.job_id)\nWHERE  e.job_id = 'IT_PROG';\n\nUPDATE jobs\nSET    min_salary = min_salary + 1000\nWHERE  job_id = 'IT_PROG';",
+  "note": "L'<code>UPDATE</code> falla amb <strong>ORA-04091: table HR.JOBS is mutating, trigger/function may not see it</strong>. El disparador de <code>JOBS</code> actualitza <code>EMPLOYEES</code>, això activa <code>check_salary_trg</code>, i <code>check_salary</code> intenta consultar <code>JOBS</code> mentre s'està modificant."
+ },
+ {
+  "sec": "Creació de disparadors compostos, de DDL i d'events de base de dades",
+  "n": 2,
+  "txt": "<p class=\"wl\">Per resoldre el problema de la taula mutant, crea JOBS_PKG per mantenir en memòria una copia de les files de la taula JOBS. A continuació, modifica el procediment CHECK_SALARY per utilitzar les dades del paquet en lloc d'emetre una consulta en una taula mutant per evitar la excepció. Hauràs de crear crear un disparador de sentencia BEFORE INSERT OR UPDATE en la taula EMPLOYEES per inicialitzar l'estat del paquet JOBS_PKG abans de que arranqui el disparador de fila CHECK_SALARY.</p>\n<p class=\"wl l1\">a) Crea un nou paquet anomenat JOBS_PKG amb la següent especificació:</p>\n<pre class=\"wpre\">PROCEDURE initialize;\nFUNCTION get_minsalary(jobid VARCHAR2) RETURN NUMBER;\nFUNCTION get_maxsalary(jobid VARCHAR2) RETURN NUMBER;\nPROCEDURE set_minsalary(jobid VARCHAR2,min_salary NUMBER);\nPROCEDURE set_maxsalary(jobid VARCHAR2,max_salary NUMBER);</pre>\n<p class=\"wl l1\">b) Implanta el cos de JOBS_PKG, com es detalla a continuació:</p>\n<p class=\"wl l2\">i) Declara una taula d'índex PL/SQL privada anomenada jobs_tab_type indexada per un tipus de cadena basada en JOBS.JOB_ID%TYPE.</p>\n<p class=\"wl l2\">ii) Declara una variable privada anomendad jobstab basada en jobs_tab_type.</p>\n<p class=\"wl l2\">iii) El procediment INITIALIZE llegeix les files en la taula JOBS amb un bucle de cursor y utilitza el valor JOB_ID per al índex jobstab que se li assigni a la fila corresponent.</p>\n<p class=\"wl l2\">iv) La funció GET_MINSALARY utilitza un paràmetre p_jobid com a índex per a jobstab i retorna min_salary per a aquest element.</p>\n<p class=\"wl l2\">v) La funció GET_MAXSALARY utilitza un paràmetre p_jobid com a índex per a jobstab y retorna max_salary per a aquest element.</p>\n<p class=\"wl l2\">vi) El procediment SET_MINSALARY utilitza su p_jobid com a índex per a jobstab amb el fi de definir el camp min_salary del seu element en el valor del paràmetre min_salary.</p>\n<p class=\"wl l2\">vii) El procediment SET_MAXSALARY utilitza su p_jobid com a índex per a jobstab amb el fi de definir el camp max_salary del seu element en el valor del paràmetre max_salary.</p>\n<p class=\"wl l1\">c) Copia el procediment CHECK_SALARY de la pràctica 10, exercici 1a, i modifica el codi substituint la consulta de la taula JOBS amb  sentencies per definir les variables locals minsal y maxsal amb valors de les dades JOBS_PKG cridant a les funcions GET_*SALARY adequades. Aquest pas ha d'eliminar l'excepció de disparador mutant.</p>\n<p class=\"wl l1\">d) Implanta un disparador de sentencia BEFORE INSERT OR UPDATE anomenat INIT_JOBPKG_TRG que utilitzi la sintaxis CALL per cridar al procediment JOBS_PKG.INITIALIZE, amb la finalitat de garantir que l'estat del paquet sigui actual abans de que es realitzin les operacions DML.</p>\n<p class=\"wl l1\">e) Prova els canvis de codi executant la consulta per mostrar els empleats que son programadors i, a continuació, emet una sentencia de actualització per augmentar el salari mínim del tipus de treball IT_PROG en 1.000 en la taula JOBS. Després d'això, realitza una consulta dels empleats amb el tipus de treball IT_PROG per comprovar els canvis resultants. Els salaris de què empleats s'han definit en el mínim per als seus treballs?</p>",
+  "sol": "-- a)\nCREATE OR REPLACE PACKAGE jobs_pkg IS\n  PROCEDURE initialize;\n  FUNCTION  get_minsalary (jobid VARCHAR2) RETURN NUMBER;\n  FUNCTION  get_maxsalary (jobid VARCHAR2) RETURN NUMBER;\n  PROCEDURE set_minsalary (jobid VARCHAR2, min_salary NUMBER);\n  PROCEDURE set_maxsalary (jobid VARCHAR2, max_salary NUMBER);\nEND jobs_pkg;\n/\n\n-- b)\nCREATE OR REPLACE PACKAGE BODY jobs_pkg IS\n  TYPE jobs_tab_type IS TABLE OF jobs%ROWTYPE\n    INDEX BY jobs.job_id%TYPE;\n  jobstab jobs_tab_type;\n\n  PROCEDURE initialize IS\n  BEGIN\n    FOR rec_job IN (SELECT * FROM jobs) LOOP\n      jobstab(rec_job.job_id) := rec_job;\n    END LOOP;\n  END initialize;\n\n  FUNCTION get_minsalary (jobid VARCHAR2) RETURN NUMBER IS\n  BEGIN\n    RETURN jobstab(jobid).min_salary;\n  END get_minsalary;\n\n  FUNCTION get_maxsalary (jobid VARCHAR2) RETURN NUMBER IS\n  BEGIN\n    RETURN jobstab(jobid).max_salary;\n  END get_maxsalary;\n\n  PROCEDURE set_minsalary (jobid VARCHAR2, min_salary NUMBER) IS\n  BEGIN\n    jobstab(jobid).min_salary := min_salary;\n  END set_minsalary;\n\n  PROCEDURE set_maxsalary (jobid VARCHAR2, max_salary NUMBER) IS\n  BEGIN\n    jobstab(jobid).max_salary := max_salary;\n  END set_maxsalary;\nEND jobs_pkg;\n/\n\n-- c)\nCREATE OR REPLACE PROCEDURE check_salary (\n  p_the_job     VARCHAR2,\n  p_the_salary  NUMBER) IS\n  v_minsal  jobs.min_salary%TYPE;\n  v_maxsal  jobs.max_salary%TYPE;\nBEGIN\n  v_minsal := jobs_pkg.get_minsalary(UPPER(p_the_job));\n  v_maxsal := jobs_pkg.get_maxsalary(UPPER(p_the_job));\n\n  IF p_the_salary NOT BETWEEN v_minsal AND v_maxsal THEN\n    RAISE_APPLICATION_ERROR(-20100,\n      'Invalid salary $' || p_the_salary || '. ' ||\n      'Salaries for job ' || p_the_job ||\n      ' must be between $' || v_minsal || ' and $' || v_maxsal);\n  END IF;\nEND check_salary;\n/\n\n-- d)\nCREATE OR REPLACE TRIGGER init_jobpkg_trg\nBEFORE INSERT OR UPDATE ON jobs\nCALL jobs_pkg.initialize\n/\n\n-- e)\nSELECT e.employee_id, e.last_name, e.job_id, e.salary, j.min_salary\nFROM   employees e JOIN jobs j ON (e.job_id = j.job_id)\nWHERE  e.job_id = 'IT_PROG';\n\nUPDATE jobs\nSET    min_salary = min_salary + 1000\nWHERE  job_id = 'IT_PROG';\n\nSELECT e.employee_id, e.last_name, e.job_id, e.salary, j.min_salary\nFROM   employees e JOIN jobs j ON (e.job_id = j.job_id)\nWHERE  e.job_id = 'IT_PROG';",
+  "note": "<code>check_salary</code> ja no llegeix <code>JOBS</code> sinó la còpia en memòria del paquet, i l'error de taula mutant desapareix. El disparador de sentència <code>BEFORE</code> carrega la còpia abans de modificar <code>JOBS</code>. Amb les dades originals, el mínim d'<code>IT_PROG</code> passa de 4000 a 5000, i Lorentz (4200) i Austin (4800) queden amb el salari mínim nou, 5000."
+ },
+ {
+  "sec": "Creació de disparadors compostos, de DDL i d'events de base de dades",
+  "n": 3,
+  "txt": "<p class=\"wl\">Donat que CHECK_SALARY_TRG arranca el procediment CHECK_SALARY, abans d'afeir o actualitzar un empleat, has de comprovar si encara funciona com s'esperava.</p>\n<p class=\"wl l1\">a) Prova'l agregant un nou empleat mitjançant EMP_PKG.ADD_EMPLOYEE amb els següents paràmetres: (‘Steve’,‘Morse’, ‘SMORSE’, and sal =&gt; 6500). Què succeïx?</p>\n<p class=\"wl l1\">b) Per corregir el problema trobat al afegir o actualitzar un empleat:</p>\n<p class=\"wl l2\">i) Crea un disparador de sentencia BEFORE INSERT OR UPDATE anomenat EMPLOYEE_INITJOBS_TRG en la taula EMPLOYEES que cridi al procediment JOBS_PKG.INITIALIZE.</p>\n<p class=\"wl l2\">ii) Utilitza la sintaxis CALL en el cos del disparador.</p>\n<p class=\"wl l1\">c) Prova el disparador afegint l'empleat Steve Morse de nou. Confirma el registre afegint en la taula EMPLOYEES mostrant l'identificador d'empleat, el nom i el cognom, el salari, l'identificador de treball i el identificador de departament.</p>",
+  "sol": "-- a)\nEXECUTE emp_pkg.add_employee('Steve', 'Morse', 'SMORSE', p_sal => 6500)\n\n-- b)\nCREATE OR REPLACE TRIGGER employee_initjobs_trg\nBEFORE INSERT OR UPDATE OF job_id, salary ON employees\nCALL jobs_pkg.initialize\n/\n\n-- c)\nEXECUTE emp_pkg.add_employee('Steve', 'Morse', 'SMORSE', p_sal => 6500)\n\nSELECT employee_id, first_name, last_name, salary, job_id, department_id\nFROM   employees\nWHERE  last_name = 'Morse';",
+  "note": "<strong>a)</strong> Si a la sessió no s'ha inicialitzat <code>jobs_pkg</code> (per exemple, en una sessió nova), la taula <code>jobstab</code> és buida i <code>get_minsalary</code> falla amb <strong>ORA-01403: no data found</strong>. <strong>b–c)</strong> El nou disparador de sentència carrega les dades de <code>JOBS</code> abans de cada <code>INSERT</code> o <code>UPDATE</code> sobre <code>EMPLOYEES</code>, i Steve Morse s'insereix (6500 és dins del rang de <code>SA_REP</code>)."
+ }
+];
+
+var TOPIC = 'aea3t9';
+var lastSec = null, lastSub = null;
+
+EXDATA.forEach(function(ex, k) {
+  var c = document.getElementById('ex-body');
+  if (ex.sec !== lastSec) {
+    var h = document.createElement('h2');
+    h.className = 'sec-title';
+    h.textContent = ex.sec;
+    c.appendChild(h);
+    lastSec = ex.sec; lastSub = null;
+  }
+  if (ex.sub && ex.sub !== lastSub) {
+    var h3 = document.createElement('h3');
+    h3.className = 'sub-title';
+    h3.textContent = ex.sub;
+    c.appendChild(h3);
+    lastSub = ex.sub;
+  }
+  if (ex.intro) {
+    var p = document.createElement('div');
+    p.className = 'sec-intro';
+    p.innerHTML = ex.intro;
+    c.appendChild(p);
+  }
+  var id = k + 1;
+  var div = document.createElement('div');
+  div.className = 'exercise';
+  div.id = TOPIC + '-ex' + id;
+  var note = ex.note ? '<div class="ri-note">'+ex.note+'</div>' : '';
+  var ansId = 'ans_' + TOPIC + '_' + id;
+  var sqlId = 'sql_' + TOPIC + '_' + id;
+  div.innerHTML =
+    '<div class="ex-head">' +
+      '<div class="ex-num">' + ex.n + '</div>' +
+      '<div><div class="ex-name">Exercici ' + ex.n + '</div></div>' +
+    '</div>' +
+    '<div class="ex-enunciat">' + ex.txt + '</div>' +
+    '<button class="ri-btn" onclick="reveal(this,\'' + ansId + '\')">&#9654; Veure soluci&#243;</button>' +
+    '<div class="ri-ans" id="' + ansId + '">' +
+      '<div class="ri-ans-label">Soluci&#243;</div>' +
+      (ex.sol ? '<code class="sql-out" id="' + sqlId + '"></code>' : '<div class="ri-text">' + ex.text + '</div>') +
+      note +
+    '</div>';
+  c.appendChild(div);
+  var sqlEl = document.getElementById(sqlId);
+  if (sqlEl) sqlEl.innerHTML = cPL(ex.sol);
+});
+</script>
+</body>
+</html>

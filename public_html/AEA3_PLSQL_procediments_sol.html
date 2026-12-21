@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solucions — Procediments i funcions · AEA3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#f7f5f0; --card:#ffffff; --ink:#1c1917; --ink-2:#57534e; --ink-3:#a8a29e;
+  --border:#e7e5e4; --accent:#9a3412; --accent-mid:#c2410c; --accent-bg:#fff7ed; --accent-bdr:#fed7aa;
+  --blue:#1e40af; --blue-bg:#eff6ff; --blue-bdr:#bfdbfe;
+  --green:#166534; --green-bg:#f0fdf4; --green-bdr:#bbf7d0;
+  --red:#991b1b; --red-bg:#fef2f2; --red-bdr:#fecaca;
+  --code-bg:#1e293b; --code-text:#e2e8f0; --r:10px; --r-sm:6px;
+}
+body { font-family:'DM Sans',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px; }
+.merce-top { height:5px; background:linear-gradient(90deg,#9a3412 0%,#c2410c 50%,#9a3412 100%); }
+.site-head { background:var(--card); border-bottom:1px solid var(--border); padding:0 24px; }
+.head-inner { max-width:900px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:56px; }
+.brand { text-decoration:none; display:flex; flex-direction:column; }
+.brand-mark { font-family:'DM Serif Display',serif; font-size:1.1rem; color:var(--ink); }
+.brand-sub { font-size:11px; color:var(--ink-3); letter-spacing:.04em; }
+.head-course { font-size:13px; color:var(--ink-2); }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 80px; }
+.sol-header { margin-bottom:36px; padding-bottom:24px; border-bottom:1.5px solid var(--border); }
+.sol-title { font-family:'DM Serif Display',Georgia,serif; font-size:2rem; margin-bottom:6px; }
+.sol-sub { font-size:14px; color:var(--ink-2); margin-bottom:14px; }
+.badge { font-size:11px; font-weight:600; padding:3px 11px; border-radius:20px; letter-spacing:.05em; text-transform:uppercase; display:inline-block; }
+.b-sol { background:#1e40af; color:#fff; }
+.back-link { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--accent); text-decoration:none; padding:7px 14px; border:1.5px solid var(--accent-bdr); border-radius:var(--r-sm); background:var(--accent-bg); transition:background .12s; }
+.back-link:hover { background:var(--accent-mid); color:#fff; border-color:var(--accent-mid); }
+.exercise { margin-bottom:32px; padding-bottom:32px; border-bottom:1px solid var(--border); scroll-margin-top:20px; }
+.exercise:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+.ex-head { display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; }
+.ex-num { min-width:30px; height:30px; background:var(--accent-mid); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; flex-shrink:0; }
+.ex-name { font-weight:600; font-size:15px; color:var(--ink); }
+.ex-enunciat { font-size:14px; color:var(--ink); margin-bottom:14px; line-height:1.6; }
+.ex-enunciat code { font-family:'JetBrains Mono',monospace; font-size:12px; background:var(--accent-bg); padding:1px 6px; border-radius:3px; color:var(--accent); }
+.ri-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 15px; border:1.5px solid var(--accent-bdr); border-radius:var(--r-sm); background:var(--accent-bg); color:var(--accent); cursor:pointer; font-size:12px; font-family:'DM Sans',sans-serif; font-weight:600; transition:background .12s,color .12s,border-color .12s; }
+.ri-btn:hover { background:var(--accent-mid); color:#fff; border-color:var(--accent-mid); }
+.ri-ans { display:none; margin-top:10px; padding:16px 18px; background:var(--accent-bg); border-radius:var(--r-sm); }
+.ri-ans.show { display:block; }
+.ri-ans-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-mid); margin-bottom:8px; }
+.ri-note { font-size:13px; color:var(--ink-2); margin-top:10px; line-height:1.55; }
+.sql-out { font-family:'JetBrains Mono',monospace; font-size:13px; background:var(--code-bg); color:var(--code-text); padding:16px 20px; border-radius:var(--r-sm); line-height:1.8; white-space:pre; display:block; overflow-x:auto; }
+.site-foot { border-top:1px solid var(--border); padding:20px 24px; margin-top:48px; }
+.foot-inner { max-width:900px; margin:0 auto; display:flex; justify-content:space-between; font-size:12px; color:var(--ink-3); flex-wrap:wrap; gap:8px; }
+.kw { color:#fbbf24; font-weight:500; }
+.fn { color:#a78bfa; }
+.str { color:#4ade80; }
+.num { color:#f472b6; }
+.cmt { color:#64748b; font-style:italic; }
+.sec-title { font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--ink); margin:8px 0 20px; padding-bottom:10px; border-bottom:1.5px solid var(--border); }
+.exercise + .sec-title { margin-top:40px; }
+.ri-text { font-size:14px; color:var(--ink); line-height:1.65; background:var(--card); border:1px solid var(--accent-bdr); border-radius:var(--r-sm); padding:14px 18px; }
+.ex-enunciat ul { font-size:14px; }
+.ri-note code, .ri-text code { font-family:'JetBrains Mono',monospace; font-size:12px; }
+.typ { color:#38bdf8; }
+.sec-intro { font-size:14px; color:var(--ink-2); margin:-8px 0 22px; }
+.sub-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-mid); margin:28px 0 16px; }
+.ex-enunciat .wl { margin-bottom:6px; overflow-wrap:anywhere; }
+.ex-enunciat .wl.l1 { padding-left:16px; } .ex-enunciat .wl.l2 { padding-left:34px; } .ex-enunciat .wl.l3 { padding-left:52px; }
+.ex-enunciat .wl.bul::before { content:'•'; color:var(--accent-mid); margin-right:8px; }
+.wpre { font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#f5f5f4; color:var(--ink); border:1px solid var(--border); padding:12px 16px; border-radius:var(--r-sm); line-height:1.6; white-space:pre; overflow-x:auto; margin:8px 0 12px; }
+.wfig { margin:10px 0 14px; }
+.wfig img { width:100%; height:auto; border:1px solid var(--border); border-radius:var(--r-sm); background:#fff; display:block; }
+.ri-text ul { margin:8px 0 0 20px; }
+.ri-text li { margin-bottom:4px; }
+.ex-head > div:last-child { min-width:0; }
+</style>
+</head>
+<body>
+<div class="merce-top"></div>
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="M0484_Solucions.html"><span class="brand-mark">La Mercè</span><span class="brand-sub">Formació Professional</span></a>
+    <div class="head-course">MP0484 · Bases de dades · DAW</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="sol-header">
+    <div style="margin-bottom:14px">
+      <a class="back-link" href="AEA3_PLSQL_solucions.html">&#8592; Tornar a l'índex de l'AEA3</a>
+    </div>
+    <span class="badge b-sol">SOLUCIONS</span>
+    <h1 class="sol-title" style="margin-top:10px">Tema 7 — Procediments i funcions</h1>
+    <p class="sol-sub">Desenvolupament d&#x27;unitats de programa · CREATE PROCEDURE · CREATE FUNCTION · paràmetres IN / OUT · depuració · Oracle PL/SQL</p>
+  </div>
+  <div id="ex-body"></div>
+</div>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>Institut La Mercè · Formació Professional</span>
+    <span>Cicle DAW · MP0484 Bases de dades · Curs 2025&#8211;2026</span>
+  </div>
+</footer>
+
+<script>
+function cPL(src){
+  var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  return src.split(/(\/\*[\s\S]*?\*\/|--[^\n]*|'[^'\n]*')/).map(function(t,i){
+    if(i%2) return (t.charAt(0)==="'") ? '<span class="str">'+esc(t)+'</span>' : '<span class="cmt">'+esc(t)+'</span>';
+    t=esc(t);
+    t=t.replace(/\b(\d+\.?\d*)\b/g,'<span class="num">$1</span>');
+    t=t.replace(/\b(DECLARE|BEGIN|END|EXCEPTION|IS|AS|RETURN|CREATE\s+OR\s+REPLACE|CREATE|PROCEDURE|FUNCTION|PACKAGE\s+BODY|PACKAGE|TRIGGER|CURSOR|TYPE|RECORD|TABLE|INDEX\s+BY|IF|THEN|ELSIF|ELSE|CASE|WHEN|LOOP|EXIT|WHILE|FOR|IN|REVERSE|RAISE|RAISE_APPLICATION_ERROR|PRAGMA|EXCEPTION_INIT|SELECT|DISTINCT|FROM|WHERE|JOIN|ON|ORDER\s+BY|AND|OR|NOT|BETWEEN|INTO|INSERT|UPDATE|DELETE|SET|VALUES|COMMIT|ROLLBACK|NULL|TRUE|FALSE|BEFORE|AFTER|INSTEAD\s+OF|EACH|ROW|OF|OPEN|FETCH|CLOSE|EXECUTE|DROP|ALTER|ADD|CONSTANT|DEFAULT|OUT|CALL|VARIABLE|PRINT|SERVEROUTPUT|GRANT|DIRECTORY|EXISTS|DESC)\b/gi,'<span class="kw">$1</span>');
+    t=t.replace(/(%TYPE|%ROWTYPE|%FOUND|%NOTFOUND|%ROWCOUNT|%ISOPEN)\b|\b(VARCHAR2|NUMBER|DATE|BOOLEAN|PLS_INTEGER|BINARY_INTEGER)\b/gi,function(m){return '<span class="typ">'+m+'</span>';});
+    t=t.replace(/\b(DBMS_OUTPUT\.PUT_LINE|UTL_FILE\.[A-Z_]+|SQLERRM|SQLCODE|NVL|TO_CHAR|TO_NUMBER|SYSDATE|ROUND|TRUNC|UPPER|SUBSTR|COUNT|AVG|MAX|RPAD|LPAD|NEXTVAL)\b/gi,'<span class="fn">$1</span>');
+    return t;
+  }).join('');
+}
+function reveal(btn,id){
+  document.getElementById(id).classList.add('show');
+  btn.style.display='none';
+}
+function openFromHash(){
+  var hash=location.hash.slice(1);
+  if(!hash) return;
+  var target=document.getElementById(hash);
+  if(!target) return;
+  var btn=target.querySelector('.ri-btn');
+  var ans=target.querySelector('.ri-ans');
+  if(btn && ans){ ans.classList.add('show'); btn.style.display='none'; }
+  setTimeout(function(){ target.scrollIntoView({behavior:'smooth',block:'start'}); },150);
+}
+window.addEventListener('load', openFromHash);
+window.addEventListener('hashchange', openFromHash);
+
+var EXDATA = [
+ {
+  "sec": "Creació i ús de procediments emmagatzemats",
+  "n": 1,
+  "txt": "<p class=\"wl\">A partir de l'exercici 4 del tema2:</p>\n<pre class=\"wpre\">DECLARE\n  v_today DATE:=SYSDATE;\n  v_tomorrow v_today%TYPE;\nBEGIN\n  v_tomorrow:=v_today +1;\n  DBMS_OUTPUT.PUT_LINE(' Hello World ');\n  DBMS_OUTPUT.PUT_LINE('TODAY IS : '|| v_today);\n  DBMS_OUTPUT.PUT_LINE('TOMORROW IS : ' || v_tomorrow);\nEND;</pre>\n<p class=\"wl l1\">a) Modifica el script per convertir el bloc anònim en un procediment anomenat greet. (<strong>Indicació:</strong> elimina també l'ordre SET SERVEROUTPUT ON).</p>\n<p class=\"wl l1\">b) Executa el script per crear el procediment. La sortida resultant ha de ser com la següent:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_PE_1.png\" alt=\"Maneig d'excepcions predefinides\" style=\"max-width:250px\" loading=\"lazy\"></figure>\n<p class=\"wl l1\">c) Guarda aquest script com lab_09_01_soln.sql.</p>\n<p class=\"wl l1\">d) Prem el botó Clear per netejar l'espai de treball.</p>\n<p class=\"wl l1\">e) Crea i executa un bloc anònim per cridar al procediment greet.</p>\n<p class=\"wl l1\">('''Indicació:' assegura't d'activar SERVEROUTPUT al principi del bloc).</p>\n<p class=\"wl l1\">La sortida ha de ser similar a la següent:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_PE_2.png\" alt=\"Maneig d'excepcions predefinides\" style=\"max-width:250px\" loading=\"lazy\"></figure>",
+  "intro": "<p class=\"wl l0\">En aquesta pràctica, modificaràs scripts existents per crear i utilitzar procediments emmagatzemats.</p>",
+  "sol": "CREATE OR REPLACE PROCEDURE greet IS\n  v_today     DATE := SYSDATE;\n  v_tomorrow  v_today%TYPE;\nBEGIN\n  v_tomorrow := v_today + 1;\n  DBMS_OUTPUT.PUT_LINE(' Hello World ');\n  DBMS_OUTPUT.PUT_LINE('TODAY IS : ' || v_today);\n  DBMS_OUTPUT.PUT_LINE('TOMORROW IS : ' || v_tomorrow);\nEND;\n/\n\nSET SERVEROUTPUT ON\nBEGIN\n  greet;\nEND;\n/",
+  "note": "<code>DECLARE</code> desapareix: les declaracions van entre <code>IS</code> i <code>BEGIN</code>. En crear-lo només surt <em>PROCEDURE GREET compiled</em>; el missatge s'escriu quan es crida."
+ },
+ {
+  "sec": "Creació i ús de procediments emmagatzemats",
+  "n": 2,
+  "txt": "<p class=\"wl\">Modifica el script lab_09_01_soln.sql de la següent forma:</p>\n<p class=\"wl l1\">a) Elimina el procediment greet amb la següent ordre:</p>\n<pre class=\"wpre\">DROP PROCEDURE greet;</pre>\n<p class=\"wl l1\">b) Modifica el procediment per acceptar un argument de tipus VARCHAR2</p>\n<p class=\"wl l1\">anomena al argument p_name.</p>\n<p class=\"wl l1\">c) Imprimeix Hello <em>&lt;name&gt;</em> (es a  dir, el contingut de l'argument) en lloc de Hello World.</p>\n<p class=\"wl l1\">d) Guarda el script com lab_09_02_soln.sql.</p>\n<p class=\"wl l1\">e) Executa el script per crear el procediment. La sortida resultant ha de ser com la següent:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_PE_3.png\" alt=\"Maneig d'excepcions predefinides\" style=\"max-width:250px\" loading=\"lazy\"></figure>\n<p class=\"wl l1\">f) Crea i executa un bloc anònim per cridar el procediment greet amb un valor de paràmetre. El bloc també ha de produir la sortida.</p>\n<p class=\"wl l1\">La sortida del exemple ha de ser similar a la següent:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_PE_4.png\" alt=\"Maneig d'excepcions predefinides\" style=\"max-width:250px\" loading=\"lazy\"></figure>",
+  "sol": "DROP PROCEDURE greet;\n\nCREATE OR REPLACE PROCEDURE greet (p_name VARCHAR2) IS\n  v_today     DATE := SYSDATE;\n  v_tomorrow  v_today%TYPE;\nBEGIN\n  v_tomorrow := v_today + 1;\n  DBMS_OUTPUT.PUT_LINE(' Hello ' || p_name);\n  DBMS_OUTPUT.PUT_LINE('TODAY IS : ' || v_today);\n  DBMS_OUTPUT.PUT_LINE('TOMORROW IS : ' || v_tomorrow);\nEND;\n/\n\nSET SERVEROUTPUT ON\nBEGIN\n  greet('Neema');\nEND;\n/",
+  "note": "Els paràmetres formals no porten mida: <code>VARCHAR2</code>, no <code>VARCHAR2(20)</code>."
+ },
+ {
+  "sec": "Creació de procediments",
+  "n": 1,
+  "txt": "<p class=\"wl\">Crea, compila i crida al procediment ADD_JOB i revisa el resultat.</p>\n<p class=\"wl l1\">a) Crea un procediment anomenat ADD_JOB per afegir un nou treball en la taula JOBS. Proporciona l'identificador i el càrrec utilitzant dos paràmetres.</p>\n<p class=\"wl l1\"><strong>Nota:</strong> pots crear el procediment (així com altres objectes) mitjançant la introducció del codi en l'àre SQL Worksheet i, a continuació, fer clic en l¡icona Run Script (F5). De aquesta forma, es crea i compila el procediment. Per saber si el procediment conté o no errors, fes clic en el nom del mateix en el node de procediments i, a continuació, selecciona Compile en el menú emergent.</p>\n<p class=\"wl l1\">b) Crida al procediment amb IT_DBA com a identificadro del treball i Database Administrator com a càrrec. Consulta la taula JOBS i mira el resultat.</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_CCC_1.png\" alt=\"Creació, compilació crida de procediments\" style=\"max-width:500px\" loading=\"lazy\"></figure>\n<p class=\"wl l1\">c) Crida al procediment de nou i passa-li com a identificador de treball ST_MAN i un càrrec Stock Manager. Què succeïx? Per què?</p>",
+  "intro": "<p class=\"wl l0\">En aquesta pràctica, crearà, compilarà i farà crides a procediments que emeten ordres DML i de consulta. També aprendrà a manegar excepcions en els procediments.</p>\n<p class=\"wl l0\"><strong>Nota:</strong> si no ha realitzat un pas d'una pràctica, execute el script de solucions adequat del pas de la pràctica abans de continuar amb el següent pas o amb la següent pràctica.</p>\n<p class=\"wl l0\">En aquesta pràctica, crearà i cridarà al procediment ADD_JOB, a més a més de revisar el resultat. També crearà i cridarà a un procediment anomenat UPD_JOB per modificar un treball en la taula JOBS; tanmateix, crearà i cridarà a un procediment anomenat DEL_JOB per suprimir un treball de la taula JOBS. Per últim, crearà un procediment anomenat GET_EMPLOYEE per consultar la taula EMPLOYEES, que retorna el salari i l'identificador de treball d'un empleat quan es proporciona l'identificador de l'empleat.</p>",
+  "sol": "CREATE OR REPLACE PROCEDURE add_job (\n  p_jobid     jobs.job_id%TYPE,\n  p_jobtitle  jobs.job_title%TYPE) IS\nBEGIN\n  INSERT INTO jobs (job_id, job_title)\n  VALUES (p_jobid, p_jobtitle);\n  COMMIT;\nEND add_job;\n/\n\nEXECUTE add_job('IT_DBA', 'Database Administrator')\n\nSELECT *\nFROM   jobs\nWHERE  job_id = 'IT_DBA';\n\nEXECUTE add_job('ST_MAN', 'Stock Manager')",
+  "note": "La segona crida falla amb <strong>ORA-00001: unique constraint (HR.JOB_ID_PK) violated</strong> perquè el treball <code>ST_MAN</code> ja existeix i <code>JOB_ID</code> és la clau primària."
+ },
+ {
+  "sec": "Creació de procediments",
+  "n": 2,
+  "txt": "<p class=\"wl\">Crea un procediment anomenat UPD_JOB per modificar un treball en la taula JOBS.</p>\n<p class=\"wl l1\">a) Crea un procediment anomenat UPD_JOB per actualitzar el càrrec. Proporciona el identificador de treball i un càrrec nou utilitzant dos paràmetres. Inclou el manegador d'excepcions necessari si no s'ha produït l'actualització.</p>\n<p class=\"wl l1\">b) Crida al procediment per canviar el càrrec de l'identificador de treball IT_DBA a Data Administrador. Consulta la taula JOBS i mira el resultat.</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_CCC_2.png\" alt=\"Creació, compilació crida de procediments\" style=\"max-width:500px\" loading=\"lazy\"></figure>\n<p class=\"wl l1\">c)  Prova la secció del manegador d'excepcions del procediment intentant actualitza un treball que no existeixi. Pots utilitzar l'identificador de treball IT_WEB i el càrrec Web Master.</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_CCC_3.png\" alt=\"Creació, compilació crida de procediments\" style=\"max-width:500px\" loading=\"lazy\"></figure>",
+  "sol": "CREATE OR REPLACE PROCEDURE upd_job (\n  p_jobid     IN jobs.job_id%TYPE,\n  p_jobtitle  IN jobs.job_title%TYPE) IS\nBEGIN\n  UPDATE jobs\n  SET    job_title = p_jobtitle\n  WHERE  job_id = p_jobid;\n\n  IF SQL%NOTFOUND THEN\n    RAISE_APPLICATION_ERROR(-20202, 'No job updated.');\n  END IF;\nEND upd_job;\n/\n\nEXECUTE upd_job('IT_DBA', 'Data Administrator')\n\nSELECT *\nFROM   jobs\nWHERE  job_id = 'IT_DBA';\n\nEXECUTE upd_job('IT_WEB', 'Web Master')",
+  "note": "Un <code>UPDATE</code> que no troba cap fila no és cap error per a Oracle: cal comprovar-ho amb <code>SQL%NOTFOUND</code> i llançar un error propi. La darrera crida dona <strong>ORA-20202: No job updated.</strong>"
+ },
+ {
+  "sec": "Creació de procediments",
+  "n": 3,
+  "txt": "<p class=\"wl\">Crea un procediment anomenat DEL_JOB per suprimir un treball de la taula JOBS.</p>\n<p class=\"wl l1\">a) Crea un procediment anomenat DEL_JOB per suprimir un treball. Inclou el codi de manegador d'excepcions necessari si no s'ha suprimit cap treball.</p>\n<p class=\"wl l1\">b) Crida al procediment mitjançant l'identificador de treball IT_DBA. Consulta la taula JOBS i mira el resultat.</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_CCC_4.png\" alt=\"Creació, compilació crida de procediments\" style=\"max-width:500px\" loading=\"lazy\"></figure>\n<p class=\"wl l1\">c) Prova la secció del manegador d'excepcions del procediment intentant suprimir un treball que no existeixi. Utilitza IT_WEB com a identificador de treball. Apareixerà el missatge que has inclòs en la secció del manegador d'excepcions del procediment com a sortida.</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_CCC_5.png\" alt=\"Creació, compilació crida de procediments\" style=\"max-width:500px\" loading=\"lazy\"></figure>",
+  "sol": "CREATE OR REPLACE PROCEDURE del_job (\n  p_jobid  IN jobs.job_id%TYPE) IS\nBEGIN\n  DELETE FROM jobs\n  WHERE  job_id = p_jobid;\n\n  IF SQL%NOTFOUND THEN\n    RAISE_APPLICATION_ERROR(-20203, 'No jobs deleted.');\n  END IF;\nEND del_job;\n/\n\nEXECUTE del_job('IT_DBA')\n\nSELECT *\nFROM   jobs\nWHERE  job_id = 'IT_DBA';\n\nEXECUTE del_job('IT_WEB')",
+  "note": "La consulta no retorna cap fila perquè <code>IT_DBA</code> s'ha esborrat. La darrera crida dona <strong>ORA-20203: No jobs deleted.</strong>"
+ },
+ {
+  "sec": "Creació de procediments",
+  "n": 4,
+  "txt": "<p class=\"wl\">Crea un procediment anomenat GET_EMPLOYEE per consultar la taula EMPLOYEES, que retorni el salari i l'identificador de treball d'un empleat quan es proporciona el identificador de l'empleat.</p>\n<p class=\"wl l1\">a) Crea un procediment que retorni un valor de les columnes SALARY i JOB_ID per l'identificador d'empleat especificat. Elimina els errors de sintaxi, si n'hi ha i, a continuació, recompila el codi.</p>\n<p class=\"wl l1\">b) Executa el procediment utilitzant les variables del host per als dos paràmetres OUT: una per al salari i l'altre per l'identificador de treball. Mostra el salari i l'identificador de treball per a l'identificador de empleat 120.</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_CCC_6.png\" alt=\"Creació, compilació crida de procediments\" style=\"max-width:500px\" loading=\"lazy\"></figure>\n<p class=\"wl l1\">c) Crida al procediment de nou amb un EMPLOYEE_ID 300. Què succeïx? Per què?</p>",
+  "sol": "CREATE OR REPLACE PROCEDURE get_employee (\n  p_empid  IN  employees.employee_id%TYPE,\n  p_sal    OUT employees.salary%TYPE,\n  p_job    OUT employees.job_id%TYPE) IS\nBEGIN\n  SELECT salary, job_id\n  INTO   p_sal, p_job\n  FROM   employees\n  WHERE  employee_id = p_empid;\nEND get_employee;\n/\n\nVARIABLE b_sal NUMBER\nVARIABLE b_job VARCHAR2(15)\n\nEXECUTE get_employee(120, :b_sal, :b_job)\nPRINT b_sal b_job\n\nEXECUTE get_employee(300, :b_sal, :b_job)",
+  "note": "Per a l'empleat 120 (Weiss) retorna 8000 i <code>ST_MAN</code>. Amb el 300 dona <strong>ORA-01403: no data found</strong>: no existeix cap empleat 300 i el procediment no tracta l'excepció del <code>SELECT ... INTO</code>."
+ },
+ {
+  "sec": "Creació de funcions i depuració de subprogrames",
+  "n": 1,
+  "txt": "<p class=\"wl\">En aquesta pràctica, crearàs, compilaràs i utilitzaràs funcions emmagatzemades i un procediment:</p>\n<p class=\"wl l1\">1) Crea i crida a la funció GET_JOB per retornar un càrrec.</p>\n<p class=\"wl l2\">a) Crea i compila la funció anomenada GET_JOB per retornar un càrrec (job_title) a partir del identificador (job_id).</p>\n<p class=\"wl l2\">b) Crea una variable de host VARCHAR2 anomenada b_title, que permeti una longitud e 35 caràcters. Crida la funció amb l'identificador de treball SA_REP per que retorni el valor de la variable de host i, a continuació, imprimeix la variable de host per veure el resultat.</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_funcions_1.png\" alt=\"Funcions\" style=\"max-width:500px\" loading=\"lazy\"></figure>\n<p class=\"wl l1\">2) Crea una funció anomenada GET_ANNUAL_COMP per retornar el salari anual d'un empleat calculat a partir del salari mensual i la comissió transferits com a paràmetres.</p>\n<p class=\"wl l2\">a) Crea la funció GET_ANNUAL_COMP, que accepti valors de paràmetres del salari mensual i la comissió. Un o els dos valors transferits poden ser NULL, però la funció haurà de retornar un salari anual no NULL. Utilitza la següent fórmula bàsica per calcular el salari anual:</p>\n<pre class=\"wpre\">(salary*12) + (commission_pct*salary*12)</pre>\n<p class=\"wl l2\">b) Utilitza la funció en una sentència SELECT en la taula EMPLOYEES per als empleats del departament 30.</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_funcions_2.png\" alt=\"Funcions\" style=\"max-width:500px\" loading=\"lazy\"></figure>\n<p class=\"wl l1\">3) Crea un procediment, ADD_EMPLOYEE, per afegir un nou empleat en la taula EMPLOYEES. El procediment cridarà a una funció VALID_DEPTID per comprovar si l'identificador (ID) de departament especificat per al nou empleat existeix en la taula DEPARTMENTS.</p>\n<p class=\"wl l2\">a) Crea una funció anomenada VALID_DEPTID per validar l'identificador de departament especificat i retornar un valor BOOLEAN TRUE si existeix el departament.</p>\n<p class=\"wl l2\">b) Crea el procediment ADD_EMPLOYEE per afegir un empleat a la taula EMPLOYEES. La fila s'ha d'afegir a la taula EMPLOYEES si la funció VALID_DEPTID retorna TRUE; en cas contrari, alertarà a l'usuari amb un missatge adequat. Proporciona els següents paràmetres:</p>\n<p class=\"wl l3\">- first_name</p>\n<p class=\"wl l3\">- last_name</p>\n<p class=\"wl l3\">- email</p>\n<p class=\"wl l3\">- job: utilitza 'SA_REP' com a valor per defecte.</p>\n<p class=\"wl l3\">- mgr: utilitza 145 com a valor per defecte.</p>\n<p class=\"wl l3\">- sal: utilitza 1000 com a valor per defecte.</p>\n<p class=\"wl l3\">- comm: utilitza 0 com a valor per defecte.</p>\n<p class=\"wl l3\">- deptid: utilitza 30 com a valor per defecte.</p>\n<p class=\"wl l3\">- Utilitza la seqüència EMPLOYEES_SEQ per definir la columna employee_id.</p>\n<p class=\"wl l3\">- Defineix la columna hire_date com a TRUNC(SYSDATE).</p>\n<p class=\"wl l2\">c) Crida a ADD_EMPLOYEE per al nom 'Jane Harris' del departament 15, deixant els altres paràmetres amb els valors per defecte. Quin és el resultat?</p>\n<p class=\"wl l2\">d) Afegeix un altre empleat anomenat 'Joe Harris' en el departament 80, deixant els altres paràmetres amb els valors per defecte. Quin és el resultat?</p>",
+  "sol": "-- 1) Funció GET_JOB\nCREATE OR REPLACE FUNCTION get_job (p_jobid IN jobs.job_id%TYPE)\n  RETURN jobs.job_title%TYPE IS\n  v_title  jobs.job_title%TYPE;\nBEGIN\n  SELECT job_title\n  INTO   v_title\n  FROM   jobs\n  WHERE  job_id = p_jobid;\n  RETURN v_title;\nEND get_job;\n/\n\nVARIABLE b_title VARCHAR2(35)\nEXECUTE :b_title := get_job('SA_REP');\nPRINT b_title\n\n-- 2) Funció GET_ANNUAL_COMP\nCREATE OR REPLACE FUNCTION get_annual_comp (\n  p_sal   IN employees.salary%TYPE,\n  p_comm  IN employees.commission_pct%TYPE) RETURN NUMBER IS\nBEGIN\n  RETURN (NVL(p_sal, 0) * 12) + (NVL(p_comm, 0) * NVL(p_sal, 0) * 12);\nEND get_annual_comp;\n/\n\nSELECT employee_id, last_name,\n       get_annual_comp(salary, commission_pct) \"Annual Compensation\"\nFROM   employees\nWHERE  department_id = 30;\n\n-- 3) Funció VALID_DEPTID i procediment ADD_EMPLOYEE\nCREATE OR REPLACE FUNCTION valid_deptid (p_deptid IN departments.department_id%TYPE)\n  RETURN BOOLEAN IS\n  v_dummy PLS_INTEGER;\nBEGIN\n  SELECT 1\n  INTO   v_dummy\n  FROM   departments\n  WHERE  department_id = p_deptid;\n  RETURN TRUE;\nEXCEPTION\n  WHEN NO_DATA_FOUND THEN\n    RETURN FALSE;\nEND valid_deptid;\n/\n\nCREATE OR REPLACE PROCEDURE add_employee (\n  p_first_name  employees.first_name%TYPE,\n  p_last_name   employees.last_name%TYPE,\n  p_email       employees.email%TYPE,\n  p_job         employees.job_id%TYPE         DEFAULT 'SA_REP',\n  p_mgr         employees.manager_id%TYPE     DEFAULT 145,\n  p_sal         employees.salary%TYPE         DEFAULT 1000,\n  p_comm        employees.commission_pct%TYPE DEFAULT 0,\n  p_deptid      employees.department_id%TYPE  DEFAULT 30) IS\nBEGIN\n  IF valid_deptid(p_deptid) THEN\n    INSERT INTO employees (employee_id, first_name, last_name, email,\n                           job_id, manager_id, hire_date, salary,\n                           commission_pct, department_id)\n    VALUES (employees_seq.NEXTVAL, p_first_name, p_last_name, p_email,\n            p_job, p_mgr, TRUNC(SYSDATE), p_sal, p_comm, p_deptid);\n  ELSE\n    RAISE_APPLICATION_ERROR(-20204, 'Invalid department ID. Try again.');\n  END IF;\nEND add_employee;\n/\n\nEXECUTE add_employee('Jane', 'Harris', 'JAHARRIS', p_deptid => 15)\nEXECUTE add_employee('Joe', 'Harris', 'JOHARRIS', p_deptid => 80)",
+  "note": "<code>SA_REP</code> retorna <em>Sales Representative</em>. <code>NVL</code> evita que un salari o una comissió nuls facin que el resultat sigui <code>NULL</code>. Una funció que retorna <code>BOOLEAN</code> no es pot fer servir en SQL, però sí en PL/SQL. El departament 15 no existeix: <strong>ORA-20204: Invalid department ID</strong>; el departament 80 sí, i Joe Harris s'insereix. El correu de Joe ha de ser diferent (<code>EMAIL</code> és únic)."
+ },
+ {
+  "sec": "Creació de funcions i depuració de subprogrames",
+  "n": 2,
+  "txt": "<p class=\"wl\">En aquesta pràctica, es presentarà la funcionalitat bàsica del depurador de SQL Developer:</p>\n<p class=\"wl l1 bul\">Crea un procediment i una funció.</p>\n<p class=\"wl l1 bul\">Afegeix punts de divisió en el procediment creat.</p>\n<p class=\"wl l1 bul\">Compila el procediment i la funció per al mode de depuració.</p>\n<p class=\"wl l1 bul\">Depura el procediment i desplaçat a la primera línia executable del codi.</p>\n<p class=\"wl l1 bul\">Mostra i modifica les variables dels subprogrames.</p>\n<p class=\"wl l0\"><strong>Nota:</strong> si no has realitzat un pas d'una pràctica, executa el sript de solucions adequat d'aquest pas del pràctica abans de continuar amb el següent pas o amb la següent pràctica.</p>\n<p class=\"wl l1\">1) Activa SERVEROUTPUT.</p>\n<p class=\"wl l1\">2) Executa el script sol_02_02_02.sql per crear el procediment emp_list.</p>\n<p class=\"wl l1\">Examina el codi del procediment i compila el procediment. Per què apareix l'error del compilador?</p>\n<p class=\"wl l1\">3) Executa el script  sol_02_02_03.sql per la funció get_location.</p>\n<p class=\"wl l1\">Examina el codi de la funció, compila la funció i, a continuació, corregeix els possibles errors.</p>\n<p class=\"wl l1\">4) Recompila el procediment emp_list. El proceiment ha de compilarse correctament.</p>\n<p class=\"wl l1\">5) Edita el procediment emp_list i la funció get_location.</p>\n<p class=\"wl l1\">6) Agrega quatre punts de divisió al procediemtn emp_list en les següents línies de codi:</p>\n<p class=\"wl l2\">a) OPEN emp_cursor;</p>\n<p class=\"wl l2\">b) WHILE (emp_cursor%FOUND) AND (i &lt;= pMaxRows) LOOP</p>\n<p class=\"wl l2\">c) v_city := get_location (emp_record.department_name);</p>\n<p class=\"wl l2\">d) CLOSE emp_cursor;</p>\n<p class=\"wl l1\">7) Compila el procediment emp_list per a la depuració.</p>\n<p class=\"wl l1\">8) Depura el procediment.</p>\n<p class=\"wl l1\">9) Introdueix 100 com a valor del paràmetre PMAXROWS.</p>\n<p class=\"wl l1\">10) Examina el valor de les variables en el separador Data. Quins són els valors assignats a REC_EMP y EMP_TAB? ¿Per què?</p>\n<p class=\"wl l1\">11) Utilitza l'opció de depuració Step Into per anar a cada línia de codi de emp_list i passar per el bucle while només una vegada.</p>\n<p class=\"wl l1\">12) Examina el valor de les variables en el separador Data. Quins són els valors assignats a REC_EMP?</p>\n<p class=\"wl l1\">13) Segueix premen F7 fins que s'executi la línia emp_tab(i) := rec_emp;.</p>\n<p class=\"wl l1\">Examina el valor de les variables en el separador Data. Quins són els valors assignats a EMP_TAB?</p>\n<p class=\"wl l1\">14) Utilitza el separador Data per a modificar el valor del comptador i a 98.</p>\n<p class=\"wl l1\">15) Segueix premen F7 fins que es vegi la llista de empleats en el separador Debugging – Log. Quants empleats apareixen?</p>\n<p class=\"wl l1\">16) Si utilitzes l'opció del depurador Step Over per a desplaçar-te per el codi, es desplaça per la funció get_location? ¿Per què?</p>",
+  "text": "Respostes a les preguntes de la pràctica de depuració (els scripts <code>sol_02_02_02.sql</code> i <code>sol_02_02_03.sql</code> són els del curs d'Oracle):\n<ul>\n<li><strong>2)</strong> <code>emp_list</code> no compila perquè crida la funció <code>get_location</code>, que encara no existeix: <em>PLS-00201: identifier 'GET_LOCATION' must be declared</em>.</li>\n<li><strong>3–4)</strong> Un cop creada i corregida <code>get_location</code>, <code>emp_list</code> es torna a compilar sense errors.</li>\n<li><strong>7)</strong> Botó dret sobre el procediment → <em>Compile for Debug</em> (equival a <code>ALTER PROCEDURE emp_list COMPILE DEBUG;</code>).</li>\n<li><strong>10)</strong> <code>REC_EMP</code> i <code>EMP_TAB</code> no tenen cap valor: encara no s'ha fet cap <code>FETCH</code> ni cap assignació.</li>\n<li><strong>12)</strong> <code>REC_EMP</code> conté la primera fila llegida pel cursor.</li>\n<li><strong>13)</strong> <code>EMP_TAB(1)</code> conté la mateixa fila que <code>REC_EMP</code>.</li>\n<li><strong>15)</strong> En lloc de 100 empleats, només se'n mostren uns quants: com que el comptador passa a valer 98, el bucle s'acaba quan <code>i</code> supera <code>pMaxRows</code> (100).</li>\n<li><strong>16)</strong> No. <em>Step Over</em> executa la crida a <code>get_location</code> com una sola instrucció, sense entrar-hi. Per entrar dins la funció cal <em>Step Into</em> (F7).</li>\n</ul>"
+ }
+];
+
+var TOPIC = 'aea3t7';
+var lastSec = null, lastSub = null;
+
+EXDATA.forEach(function(ex, k) {
+  var c = document.getElementById('ex-body');
+  if (ex.sec !== lastSec) {
+    var h = document.createElement('h2');
+    h.className = 'sec-title';
+    h.textContent = ex.sec;
+    c.appendChild(h);
+    lastSec = ex.sec; lastSub = null;
+  }
+  if (ex.sub && ex.sub !== lastSub) {
+    var h3 = document.createElement('h3');
+    h3.className = 'sub-title';
+    h3.textContent = ex.sub;
+    c.appendChild(h3);
+    lastSub = ex.sub;
+  }
+  if (ex.intro) {
+    var p = document.createElement('div');
+    p.className = 'sec-intro';
+    p.innerHTML = ex.intro;
+    c.appendChild(p);
+  }
+  var id = k + 1;
+  var div = document.createElement('div');
+  div.className = 'exercise';
+  div.id = TOPIC + '-ex' + id;
+  var note = ex.note ? '<div class="ri-note">'+ex.note+'</div>' : '';
+  var ansId = 'ans_' + TOPIC + '_' + id;
+  var sqlId = 'sql_' + TOPIC + '_' + id;
+  div.innerHTML =
+    '<div class="ex-head">' +
+      '<div class="ex-num">' + ex.n + '</div>' +
+      '<div><div class="ex-name">Exercici ' + ex.n + '</div></div>' +
+    '</div>' +
+    '<div class="ex-enunciat">' + ex.txt + '</div>' +
+    '<button class="ri-btn" onclick="reveal(this,\'' + ansId + '\')">&#9654; Veure soluci&#243;</button>' +
+    '<div class="ri-ans" id="' + ansId + '">' +
+      '<div class="ri-ans-label">Soluci&#243;</div>' +
+      (ex.sol ? '<code class="sql-out" id="' + sqlId + '"></code>' : '<div class="ri-text">' + ex.text + '</div>') +
+      note +
+    '</div>';
+  c.appendChild(div);
+  var sqlEl = document.getElementById(sqlId);
+  if (sqlEl) sqlEl.innerHTML = cPL(ex.sol);
+});
+</script>
+</body>
+</html>

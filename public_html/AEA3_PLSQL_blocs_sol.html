@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solucions — Blocs PL/SQL i variables · AEA3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#f7f5f0; --card:#ffffff; --ink:#1c1917; --ink-2:#57534e; --ink-3:#a8a29e;
+  --border:#e7e5e4; --accent:#9a3412; --accent-mid:#c2410c; --accent-bg:#fff7ed; --accent-bdr:#fed7aa;
+  --blue:#1e40af; --blue-bg:#eff6ff; --blue-bdr:#bfdbfe;
+  --green:#166534; --green-bg:#f0fdf4; --green-bdr:#bbf7d0;
+  --red:#991b1b; --red-bg:#fef2f2; --red-bdr:#fecaca;
+  --code-bg:#1e293b; --code-text:#e2e8f0; --r:10px; --r-sm:6px;
+}
+body { font-family:'DM Sans',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px; }
+.merce-top { height:5px; background:linear-gradient(90deg,#9a3412 0%,#c2410c 50%,#9a3412 100%); }
+.site-head { background:var(--card); border-bottom:1px solid var(--border); padding:0 24px; }
+.head-inner { max-width:900px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:56px; }
+.brand { text-decoration:none; display:flex; flex-direction:column; }
+.brand-mark { font-family:'DM Serif Display',serif; font-size:1.1rem; color:var(--ink); }
+.brand-sub { font-size:11px; color:var(--ink-3); letter-spacing:.04em; }
+.head-course { font-size:13px; color:var(--ink-2); }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 80px; }
+.sol-header { margin-bottom:36px; padding-bottom:24px; border-bottom:1.5px solid var(--border); }
+.sol-title { font-family:'DM Serif Display',Georgia,serif; font-size:2rem; margin-bottom:6px; }
+.sol-sub { font-size:14px; color:var(--ink-2); margin-bottom:14px; }
+.badge { font-size:11px; font-weight:600; padding:3px 11px; border-radius:20px; letter-spacing:.05em; text-transform:uppercase; display:inline-block; }
+.b-sol { background:#1e40af; color:#fff; }
+.back-link { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--accent); text-decoration:none; padding:7px 14px; border:1.5px solid var(--accent-bdr); border-radius:var(--r-sm); background:var(--accent-bg); transition:background .12s; }
+.back-link:hover { background:var(--accent-mid); color:#fff; border-color:var(--accent-mid); }
+.exercise { margin-bottom:32px; padding-bottom:32px; border-bottom:1px solid var(--border); scroll-margin-top:20px; }
+.exercise:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+.ex-head { display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; }
+.ex-num { min-width:30px; height:30px; background:var(--accent-mid); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; flex-shrink:0; }
+.ex-name { font-weight:600; font-size:15px; color:var(--ink); }
+.ex-enunciat { font-size:14px; color:var(--ink); margin-bottom:14px; line-height:1.6; }
+.ex-enunciat code { font-family:'JetBrains Mono',monospace; font-size:12px; background:var(--accent-bg); padding:1px 6px; border-radius:3px; color:var(--accent); }
+.ri-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 15px; border:1.5px solid var(--accent-bdr); border-radius:var(--r-sm); background:var(--accent-bg); color:var(--accent); cursor:pointer; font-size:12px; font-family:'DM Sans',sans-serif; font-weight:600; transition:background .12s,color .12s,border-color .12s; }
+.ri-btn:hover { background:var(--accent-mid); color:#fff; border-color:var(--accent-mid); }
+.ri-ans { display:none; margin-top:10px; padding:16px 18px; background:var(--accent-bg); border-radius:var(--r-sm); }
+.ri-ans.show { display:block; }
+.ri-ans-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-mid); margin-bottom:8px; }
+.ri-note { font-size:13px; color:var(--ink-2); margin-top:10px; line-height:1.55; }
+.sql-out { font-family:'JetBrains Mono',monospace; font-size:13px; background:var(--code-bg); color:var(--code-text); padding:16px 20px; border-radius:var(--r-sm); line-height:1.8; white-space:pre; display:block; overflow-x:auto; }
+.site-foot { border-top:1px solid var(--border); padding:20px 24px; margin-top:48px; }
+.foot-inner { max-width:900px; margin:0 auto; display:flex; justify-content:space-between; font-size:12px; color:var(--ink-3); flex-wrap:wrap; gap:8px; }
+.kw { color:#fbbf24; font-weight:500; }
+.fn { color:#a78bfa; }
+.str { color:#4ade80; }
+.num { color:#f472b6; }
+.cmt { color:#64748b; font-style:italic; }
+.sec-title { font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--ink); margin:8px 0 20px; padding-bottom:10px; border-bottom:1.5px solid var(--border); }
+.exercise + .sec-title { margin-top:40px; }
+.ri-text { font-size:14px; color:var(--ink); line-height:1.65; background:var(--card); border:1px solid var(--accent-bdr); border-radius:var(--r-sm); padding:14px 18px; }
+.ex-enunciat ul { font-size:14px; }
+.ri-note code, .ri-text code { font-family:'JetBrains Mono',monospace; font-size:12px; }
+.typ { color:#38bdf8; }
+.sec-intro { font-size:14px; color:var(--ink-2); margin:-8px 0 22px; }
+.sub-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-mid); margin:28px 0 16px; }
+.ex-enunciat .wl { margin-bottom:6px; overflow-wrap:anywhere; }
+.ex-enunciat .wl.l1 { padding-left:16px; } .ex-enunciat .wl.l2 { padding-left:34px; } .ex-enunciat .wl.l3 { padding-left:52px; }
+.ex-enunciat .wl.bul::before { content:'•'; color:var(--accent-mid); margin-right:8px; }
+.wpre { font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#f5f5f4; color:var(--ink); border:1px solid var(--border); padding:12px 16px; border-radius:var(--r-sm); line-height:1.6; white-space:pre; overflow-x:auto; margin:8px 0 12px; }
+.wfig { margin:10px 0 14px; }
+.wfig img { width:100%; height:auto; border:1px solid var(--border); border-radius:var(--r-sm); background:#fff; display:block; }
+.ri-text ul { margin:8px 0 0 20px; }
+.ri-text li { margin-bottom:4px; }
+.ex-head > div:last-child { min-width:0; }
+</style>
+</head>
+<body>
+<div class="merce-top"></div>
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="M0484_Solucions.html"><span class="brand-mark">La Mercè</span><span class="brand-sub">Formació Professional</span></a>
+    <div class="head-course">MP0484 · Bases de dades · DAW</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="sol-header">
+    <div style="margin-bottom:14px">
+      <a class="back-link" href="AEA3_PLSQL_solucions.html">&#8592; Tornar a l'índex de l'AEA3</a>
+    </div>
+    <span class="badge b-sol">SOLUCIONS</span>
+    <h1 class="sol-title" style="margin-top:10px">Tema 1 — Blocs PL/SQL i variables</h1>
+    <p class="sol-sub">Conceptes fonamentals · Estructura del bloc · variables i constants · %TYPE · àmbit · variables d&#x27;enllaç · Oracle PL/SQL</p>
+  </div>
+  <div id="ex-body"></div>
+</div>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>Institut La Mercè · Formació Professional</span>
+    <span>Cicle DAW · MP0484 Bases de dades · Curs 2025&#8211;2026</span>
+  </div>
+</footer>
+
+<script>
+function cPL(src){
+  var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  return src.split(/(\/\*[\s\S]*?\*\/|--[^\n]*|'[^'\n]*')/).map(function(t,i){
+    if(i%2) return (t.charAt(0)==="'") ? '<span class="str">'+esc(t)+'</span>' : '<span class="cmt">'+esc(t)+'</span>';
+    t=esc(t);
+    t=t.replace(/\b(\d+\.?\d*)\b/g,'<span class="num">$1</span>');
+    t=t.replace(/\b(DECLARE|BEGIN|END|EXCEPTION|IS|AS|RETURN|CREATE\s+OR\s+REPLACE|CREATE|PROCEDURE|FUNCTION|PACKAGE\s+BODY|PACKAGE|TRIGGER|CURSOR|TYPE|RECORD|TABLE|INDEX\s+BY|IF|THEN|ELSIF|ELSE|CASE|WHEN|LOOP|EXIT|WHILE|FOR|IN|REVERSE|RAISE|RAISE_APPLICATION_ERROR|PRAGMA|EXCEPTION_INIT|SELECT|DISTINCT|FROM|WHERE|JOIN|ON|ORDER\s+BY|AND|OR|NOT|BETWEEN|INTO|INSERT|UPDATE|DELETE|SET|VALUES|COMMIT|ROLLBACK|NULL|TRUE|FALSE|BEFORE|AFTER|INSTEAD\s+OF|EACH|ROW|OF|OPEN|FETCH|CLOSE|EXECUTE|DROP|ALTER|ADD|CONSTANT|DEFAULT|OUT|CALL|VARIABLE|PRINT|SERVEROUTPUT|GRANT|DIRECTORY|EXISTS|DESC)\b/gi,'<span class="kw">$1</span>');
+    t=t.replace(/(%TYPE|%ROWTYPE|%FOUND|%NOTFOUND|%ROWCOUNT|%ISOPEN)\b|\b(VARCHAR2|NUMBER|DATE|BOOLEAN|PLS_INTEGER|BINARY_INTEGER)\b/gi,function(m){return '<span class="typ">'+m+'</span>';});
+    t=t.replace(/\b(DBMS_OUTPUT\.PUT_LINE|UTL_FILE\.[A-Z_]+|SQLERRM|SQLCODE|NVL|TO_CHAR|TO_NUMBER|SYSDATE|ROUND|TRUNC|UPPER|SUBSTR|COUNT|AVG|MAX|RPAD|LPAD|NEXTVAL)\b/gi,'<span class="fn">$1</span>');
+    return t;
+  }).join('');
+}
+function reveal(btn,id){
+  document.getElementById(id).classList.add('show');
+  btn.style.display='none';
+}
+function openFromHash(){
+  var hash=location.hash.slice(1);
+  if(!hash) return;
+  var target=document.getElementById(hash);
+  if(!target) return;
+  var btn=target.querySelector('.ri-btn');
+  var ans=target.querySelector('.ri-ans');
+  if(btn && ans){ ans.classList.add('show'); btn.style.display='none'; }
+  setTimeout(function(){ target.scrollIntoView({behavior:'smooth',block:'start'}); },150);
+}
+window.addEventListener('load', openFromHash);
+window.addEventListener('hashchange', openFromHash);
+
+var EXDATA = [
+ {
+  "sec": "Introducció a PL/SQL",
+  "n": 1,
+  "txt": "<p class=\"wl\">Quin bloc PL/SQL dels següents s'executa correctament?</p>\n<pre class=\"wpre\">a) BEGIN\n   END;\nb) DECLARE\n     v_amount INTEGER(10);\n   END;\nc) DECLARE\n   BEGIN\n   END;\nd) DECLARE\n     v_amount INTEGER(10);\n   BEGIN\n     DBMS_OUTPUT.PUT_LINE(v_amount);\n   END;</pre>",
+  "text": "La resposta correcta és la <strong>d)</strong>.\n<ul>\n<li><strong>a)</strong> Error: la secció executable ha de tenir com a mínim una sentència.</li>\n<li><strong>b)</strong> Error: falta <code>BEGIN</code>, la secció executable és obligatòria.</li>\n<li><strong>c)</strong> Error: <code>DECLARE</code> sense declaracions s'admet, però entre <code>BEGIN</code> i <code>END</code> no hi ha cap sentència.</li>\n<li><strong>d)</strong> Correcte: declara la variable i la mostra (escriu una línia buida perquè val <code>NULL</code>).</li>\n</ul>",
+  "note": "Si un bloc no ha de fer res es pot escriure <code>BEGIN NULL; END;</code>."
+ },
+ {
+  "sec": "Introducció a PL/SQL",
+  "n": 2,
+  "txt": "<p class=\"wl\">Crea i executa un bloc anònim simple, la seva sortida ha de ser “Hello World”. Executa i guarda aquest sript com lab_01_02_soln.sql.</p>",
+  "sol": "SET SERVEROUTPUT ON\n\nBEGIN\n  DBMS_OUTPUT.PUT_LINE('Hello World');\nEND;\n/",
+  "note": "<code>SET SERVEROUTPUT ON</code> activa la sortida de <code>DBMS_OUTPUT</code> al client. Deseu el script com a <code>lab_01_02_soln.sql</code>."
+ },
+ {
+  "sec": "Declaració de variables",
+  "n": 1,
+  "txt": "<p class=\"wl\">Especifica identificadors vàlids i no vàlids:</p>\n<p class=\"wl l1\">a) today</p>\n<p class=\"wl l1\">b) last_name</p>\n<p class=\"wl l1\">c) today’s_date</p>\n<p class=\"wl l1\">d) Number_of_days_in_February_this_year</p>\n<p class=\"wl l1\">e) Isleap$year</p>\n<p class=\"wl l1\">f) #number</p>\n<p class=\"wl l1\">g) NUMBER#</p>\n<p class=\"wl l1\">h) number1to7</p>",
+  "text": "<ul>\n<li><strong>a) today</strong> — vàlid.</li>\n<li><strong>b) last_name</strong> — vàlid.</li>\n<li><strong>c) today’s_date</strong> — <strong>no vàlid</strong>: l'apòstrof no és un caràcter permès.</li>\n<li><strong>d) Number_of_days_in_February_this_year</strong> — <strong>no vàlid</strong>: té 36 caràcters i el límit clàssic és 30 (a partir d'Oracle 12.2 el límit és 128 i seria vàlid).</li>\n<li><strong>e) Isleap$year</strong> — vàlid: <code>$</code>, <code>_</code> i <code>#</code> es permeten després de la primera lletra.</li>\n<li><strong>f) #number</strong> — <strong>no vàlid</strong>: ha de començar per una lletra.</li>\n<li><strong>g) NUMBER#</strong> — vàlid: no és una paraula reservada (<code>NUMBER</code> sí que ho és).</li>\n<li><strong>h) number1to7</strong> — vàlid.</li>\n</ul>"
+ },
+ {
+  "sec": "Declaració de variables",
+  "n": 2,
+  "txt": "<p class=\"wl\">Identifica les declaracions e inicialitzacions de variables vàlides i no vàlides:</p>\n<p class=\"wl l1\">a) number_of_copies&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PLS_INTEGER;</p>\n<p class=\"wl l1\">b) PRINTER_NAME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constant VARCHAR2(10);</p>\n<p class=\"wl l1\">c) deliver_to&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VARCHAR2(10):=Johnson;</p>\n<p class=\"wl l1\">d) by_when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DATE:= CURRENT_DATE+1;</p>",
+  "text": "<ul>\n<li><strong>a)</strong> Vàlida.</li>\n<li><strong>b)</strong> <strong>No vàlida</strong>: una constant s'ha d'inicialitzar en la declaració (<code>:= valor</code>).</li>\n<li><strong>c)</strong> <strong>No vàlida</strong>: <code>Johnson</code> és un literal de text i ha d'anar entre cometes: <code>'Johnson'</code>.</li>\n<li><strong>d)</strong> Vàlida.</li>\n</ul>"
+ },
+ {
+  "sec": "Declaració de variables",
+  "n": 3,
+  "txt": "<p class=\"wl\">Examina el següent bloc anònim i selecciona la frase que serà certa de entre les següents:</p>\n<pre class=\"wpre\">DECLARE\n  v_fname VARCHAR2(20);\n  v_lname VARCHAR2(15) DEFAULT 'fernandez';\nBEGIN\n  DBMS_OUTPUT.PUT_LINE(v_fname ||' ' ||v_lname);\nEND;</pre>\n<p class=\"wl l1\">a) El bloc s'executa correctament i s'imprimeix “fernandez”.</p>\n<p class=\"wl l1\">b) El bloc produeix un error perquè s'utilitza la variable fname sense inicialitzar-se.</p>\n<p class=\"wl l1\">c) El bloc s'executa correctament i s'imprimeix \"null fernandez\".</p>\n<p class=\"wl l1\">d) El bloc produeix un error perquè no es pot utilitzar la paraula clau DEFAULT per inicialitzar una variable de tipus VARCHAR2.</p>\n<p class=\"wl l1\">e) El bloc produeix un error perquè no es declara la variable v_fname.</p>",
+  "text": "La resposta correcta és la <strong>a)</strong>: el bloc s'executa correctament i mostra <code> fernandez</code>.",
+  "note": "<code>v_fname</code> no s'ha inicialitzat i val <code>NULL</code>. Concatenar <code>NULL</code> amb un text dona el text, per tant s'imprimeix un espai seguit de <code>fernandez</code>. <code>DEFAULT</code> és equivalent a <code>:=</code>."
+ },
+ {
+  "sec": "Declaració de variables",
+  "n": 4,
+  "txt": "<p class=\"wl\">Modifica un bloc anònim existent i guarda'l com un nou script.</p>\n<p class=\"wl l1\">a) Obre el script lab_01_02_soln.sql, creat en la Pràctica 1.</p>\n<p class=\"wl l1\">b) En aquest bloc PL/SQL, declara las següents variables:</p>\n<p class=\"wl l2\">1. v_today del tipus DATE. Inicialitza today amb SYSDATE.</p>\n<p class=\"wl l2\">2. v_tomorrow del tipus today. Utilitza l'atribut %TYPE per declarar aquesta variable.</p>\n<p class=\"wl l1\">c) En la secció executable:</p>\n<p class=\"wl l2\">1. Inicialitza la variable v_tomorrow amb una expressió, que calculi la data de demà (agrega un 1 al valor de today)</p>\n<p class=\"wl l2\">2. Imprimeix el valor de v_today i tomorrow desprès de imprimir “Hello World”</p>\n<p class=\"wl l1\">d) Guarda el script com a lab_02_04_soln.sql i executa'l.</p>\n<p class=\"wl l1\">La sortida de l'exemple és com la següent (els valors de v_today i v_tomorrow seran diferents per reflexar la data actual d'avui i la de demà):</p>\n<pre class=\"wpre\">anonymous bloc completed\n  Hello World\nTODAY IS : 07-MAR-16\nTOMORROW IS: 08-MAR-16</pre>",
+  "sol": "SET SERVEROUTPUT ON\n\nDECLARE\n  v_today     DATE := SYSDATE;\n  v_tomorrow  v_today%TYPE;\nBEGIN\n  v_tomorrow := v_today + 1;\n  DBMS_OUTPUT.PUT_LINE('Hello World');\n  DBMS_OUTPUT.PUT_LINE('TODAY IS : ' || v_today);\n  DBMS_OUTPUT.PUT_LINE('TOMORROW IS : ' || v_tomorrow);\nEND;\n/",
+  "note": "<code>%TYPE</code> també es pot aplicar a una variable declarada prèviament. Sumar 1 a una data hi afegeix un dia."
+ },
+ {
+  "sec": "Declaració de variables",
+  "n": 5,
+  "txt": "<p class=\"wl\">Edita el script lab_02_04_soln.sql.</p>\n<p class=\"wl l1\">a) Agrega codi per crear dues variables d'enllaç: b_basic_percent i b_pf_percent. Ambdues de tipus NUMBER.</p>\n<p class=\"wl l1\">b) En la secció executable del bloc PL/SQL, assigna els valors 45 i 12 a b_basic_percent i b_pf_percent, respectivament.</p>\n<p class=\"wl l1\">c) Termina el bloc PL/SQL amb “/” i mostra el valor de las variables d'enllaç amb l'ordre PRINT.</p>\n<p class=\"wl l1\">d) Executa i guarda el script com a lab_02_05_soln.sql. La sortida de exemple és la següent:</p>\n<pre class=\"wpre\">anonymous bloc completed\nb_basic_percent\n--\n45\n\nb_pf_percent\n--\n12</pre>",
+  "sol": "VARIABLE b_basic_percent NUMBER\nVARIABLE b_pf_percent NUMBER\nSET SERVEROUTPUT ON\n\nDECLARE\n  v_today     DATE := SYSDATE;\n  v_tomorrow  v_today%TYPE;\nBEGIN\n  v_tomorrow := v_today + 1;\n  DBMS_OUTPUT.PUT_LINE('Hello World');\n  DBMS_OUTPUT.PUT_LINE('TODAY IS : ' || v_today);\n  DBMS_OUTPUT.PUT_LINE('TOMORROW IS : ' || v_tomorrow);\n  :b_basic_percent := 45;\n  :b_pf_percent := 12;\nEND;\n/\nPRINT b_basic_percent b_pf_percent",
+  "note": "Les variables d'enllaç (<em>bind</em>) es declaren al client amb <code>VARIABLE</code>, dins del bloc s'hi fa referència amb <code>:</code> davant i es mostren amb <code>PRINT</code>."
+ },
+ {
+  "sec": "Escriptura de sentències executables",
+  "n": 1,
+  "txt": "<p class=\"wl\">Avalua el bloc PL/SQL anterior i determina el tipus de dada i el valor de cada una de les següents variables, segons les regles dels àmbits:</p>\n<p class=\"wl l1\">a) Valor de v_weight en la posició 1:</p>\n<p class=\"wl l1\">b) Valor de v_new_locn en la posició 1:</p>\n<p class=\"wl l1\">c) Valor de v_weight en la posició 2:</p>\n<p class=\"wl l1\">d) Valor de v_message en la posició 2:</p>\n<p class=\"wl l1\">e) Valor de v_new_locn en la posició 2:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_ESE_2.png\" alt=\"Escriptura de Sentències Executables\" style=\"max-width:600px\" loading=\"lazy\"></figure>",
+  "intro": "<p class=\"wl l0\">En aquesta pràctica, examinaràs i escriuràs sentències executables.</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_ESE_1.png\" alt=\"Escriptura de Sentències Executables\" style=\"max-width:600px\" loading=\"lazy\"></figure>",
+  "text": "<ul>\n<li><strong>a)</strong> <code>v_weight</code> a la posició 1: <strong>2</strong> (NUMBER). És la variable del bloc intern (1 + 1).</li>\n<li><strong>b)</strong> <code>v_new_locn</code> a la posició 1: <strong>Western Europe</strong> (VARCHAR2).</li>\n<li><strong>c)</strong> <code>v_weight</code> a la posició 2: <strong>601</strong> (NUMBER). És la variable del bloc extern (600 + 1).</li>\n<li><strong>d)</strong> <code>v_message</code> a la posició 2: <strong>Product 10012 is in stock</strong> (VARCHAR2).</li>\n<li><strong>e)</strong> <code>v_new_locn</code> a la posició 2: <strong>no és vàlid</strong>. La variable només existeix dins del bloc intern i el bloc no compila.</li>\n</ul>",
+  "note": "Una variable declarada en un bloc intern amaga la del mateix nom del bloc extern i desapareix en acabar el bloc intern."
+ },
+ {
+  "sec": "Escriptura de sentències executables",
+  "n": 2,
+  "txt": "<p class=\"wl\">En el bloc anterior, determina el valor i el tipus de dada en cada un dels següents cassos:</p>\n<p class=\"wl l1\">a) Valor de v_customer en el bloc anidat:</p>\n<p class=\"wl l1\">b) Valor de v_name en el bloc anidat:</p>\n<p class=\"wl l1\">c) Valor de v_credit_rating en el bloc anidat:</p>\n<p class=\"wl l1\">d) Valor de v_customer en el bloc principal:</p>\n<p class=\"wl l1\">e) Valor de v_name en el bloc principal:</p>\n<p class=\"wl l1\">f) Valor de v_credit_rating en el bloc principal:</p>",
+  "text": "<ul>\n<li><strong>a)</strong> <code>v_customer</code> al bloc niat: <strong>201</strong> (NUMBER).</li>\n<li><strong>b)</strong> <code>v_name</code> al bloc niat: <strong>Unisports</strong> (VARCHAR2).</li>\n<li><strong>c)</strong> <code>v_credit_rating</code> al bloc niat: <strong>GOOD</strong> (VARCHAR2).</li>\n<li><strong>d)</strong> <code>v_customer</code> al bloc principal: <strong>Womansport</strong> (VARCHAR2).</li>\n<li><strong>e)</strong> <code>v_name</code> al bloc principal: <strong>no és visible</strong> (només existeix al bloc niat).</li>\n<li><strong>f)</strong> <code>v_credit_rating</code> al bloc principal: <strong>GOOD</strong> (VARCHAR2): el bloc niat ha modificat la variable del bloc principal.</li>\n</ul>"
+ },
+ {
+  "sec": "Escriptura de sentències executables",
+  "n": 3,
+  "txt": "<p class=\"wl\">Utilitza la mateixa sessió que vas utilitzar per executar les pràctiques de la lliçó anomenada \"Declaració de Variables PL/SQL\". Se has obert una nova sessió, executa lab_02_05_soln.sql. A continuació, edita lab_02_05_soln.sql de la siguent forma:</p>\n<p class=\"wl l1\">a) Amb la sintaxis de comentaris d'una sola línia, comenta les línies que creen les variables d'enllaç i activa SERVEROUTPUT.</p>\n<p class=\"wl l1\">b) Amb els comentaris de varies línies, comenta en la secció executable les línies que assignen valors a les variables d'enllaç.</p>\n<p class=\"wl l1\">c) En la secció de declaracions:</p>\n<p class=\"wl l2\">1. Declara e inicialitza dues variables temporals per substituir les variables d'enllaç comentades.</p>\n<p class=\"wl l2\">2. Declara dues variables addicionals: v_fname de tipus VARCHAR2 i</p>\n<p class=\"wl l0\">tamany 15, i v_emp_sal del tipus NUMBER i tamany 10.</p>\n<p class=\"wl l1\">d) Inclou la següent sentència SQL en la secció executable:</p>\n<pre class=\"wpre\">SELECT first_name, salary INTO v_fname, v_emp_sal\nFROM employees WHERE employee_id=110;</pre>\n<p class=\"wl l1\">e) Canvia la línia que imprimeix “Hello World” per a que imprimeixi “Hello” i el nom. A continuació, comenta les línies que mostren les dates i les que imprimeixen  les variables d'enllaç.</p>\n<p class=\"wl l1\">f) Calcula l'aportació de l'empleat al fons de previsió (PF). PF és el 12% del salari bàsic, i el salari bàsic es el 45% del salari. Utilitza les variables locals per fer el càlcul. Intenta utilitza només una expressió per calcular el valor de PF. Imprimeix el salari de l'empleat i la seva aportació a PF.</p>\n<p class=\"wl l1\">g) Executa i guarda el script com lab_03_03_soln.sql. La sortida de l'exemple és la següent:</p>\n<pre class=\"wpre\">anonymous bloc completed\n  Hello Jhon\nYOUR SALARY IS : 8200\nYOUR CONTRIBUTION TOWARDS PF: 442.8</pre>",
+  "sol": "-- VARIABLE b_basic_percent NUMBER\n-- VARIABLE b_pf_percent NUMBER\n-- SET SERVEROUTPUT ON\n\nDECLARE\n  v_today          DATE := SYSDATE;\n  v_tomorrow       v_today%TYPE;\n  v_basic_percent  NUMBER := 45;\n  v_pf_percent     NUMBER := 12;\n  v_fname          VARCHAR2(15);\n  v_emp_sal        NUMBER(10);\nBEGIN\n  SELECT first_name, salary\n  INTO   v_fname, v_emp_sal\n  FROM   employees\n  WHERE  employee_id = 110;\n\n  v_tomorrow := v_today + 1;\n  DBMS_OUTPUT.PUT_LINE('Hello ' || v_fname);\n  -- DBMS_OUTPUT.PUT_LINE('TODAY IS : ' || v_today);\n  -- DBMS_OUTPUT.PUT_LINE('TOMORROW IS : ' || v_tomorrow);\n  /* :b_basic_percent := 45;\n     :b_pf_percent := 12; */\n  DBMS_OUTPUT.PUT_LINE('YOUR SALARY IS : ' || v_emp_sal);\n  DBMS_OUTPUT.PUT_LINE('YOUR CONTRIBUTION TOWARDS PF: ' ||\n                       v_emp_sal * v_basic_percent / 100 * v_pf_percent / 100);\nEND;\n/\n-- PRINT b_basic_percent b_pf_percent",
+  "note": "L'empleat 110 (John Chen) cobra 8200: 8200 × 0,45 × 0,12 = 442,8. Com que <code>SERVEROUTPUT</code> ha quedat comentat, cal que ja estigui activat a la sessió."
+ }
+];
+
+var TOPIC = 'aea3t1';
+var lastSec = null, lastSub = null;
+
+EXDATA.forEach(function(ex, k) {
+  var c = document.getElementById('ex-body');
+  if (ex.sec !== lastSec) {
+    var h = document.createElement('h2');
+    h.className = 'sec-title';
+    h.textContent = ex.sec;
+    c.appendChild(h);
+    lastSec = ex.sec; lastSub = null;
+  }
+  if (ex.sub && ex.sub !== lastSub) {
+    var h3 = document.createElement('h3');
+    h3.className = 'sub-title';
+    h3.textContent = ex.sub;
+    c.appendChild(h3);
+    lastSub = ex.sub;
+  }
+  if (ex.intro) {
+    var p = document.createElement('div');
+    p.className = 'sec-intro';
+    p.innerHTML = ex.intro;
+    c.appendChild(p);
+  }
+  var id = k + 1;
+  var div = document.createElement('div');
+  div.className = 'exercise';
+  div.id = TOPIC + '-ex' + id;
+  var note = ex.note ? '<div class="ri-note">'+ex.note+'</div>' : '';
+  var ansId = 'ans_' + TOPIC + '_' + id;
+  var sqlId = 'sql_' + TOPIC + '_' + id;
+  div.innerHTML =
+    '<div class="ex-head">' +
+      '<div class="ex-num">' + ex.n + '</div>' +
+      '<div><div class="ex-name">Exercici ' + ex.n + '</div></div>' +
+    '</div>' +
+    '<div class="ex-enunciat">' + ex.txt + '</div>' +
+    '<button class="ri-btn" onclick="reveal(this,\'' + ansId + '\')">&#9654; Veure soluci&#243;</button>' +
+    '<div class="ri-ans" id="' + ansId + '">' +
+      '<div class="ri-ans-label">Soluci&#243;</div>' +
+      (ex.sol ? '<code class="sql-out" id="' + sqlId + '"></code>' : '<div class="ri-text">' + ex.text + '</div>') +
+      note +
+    '</div>';
+  c.appendChild(div);
+  var sqlEl = document.getElementById(sqlId);
+  if (sqlEl) sqlEl.innerHTML = cPL(ex.sol);
+});
+</script>
+</body>
+</html>
