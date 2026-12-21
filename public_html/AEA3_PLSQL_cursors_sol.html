@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solucions — Cursors explícits · AEA3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#f7f5f0; --card:#ffffff; --ink:#1c1917; --ink-2:#57534e; --ink-3:#a8a29e;
+  --border:#e7e5e4; --accent:#9a3412; --accent-mid:#c2410c; --accent-bg:#fff7ed; --accent-bdr:#fed7aa;
+  --blue:#1e40af; --blue-bg:#eff6ff; --blue-bdr:#bfdbfe;
+  --green:#166534; --green-bg:#f0fdf4; --green-bdr:#bbf7d0;
+  --red:#991b1b; --red-bg:#fef2f2; --red-bdr:#fecaca;
+  --code-bg:#1e293b; --code-text:#e2e8f0; --r:10px; --r-sm:6px;
+}
+body { font-family:'DM Sans',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px; }
+.merce-top { height:5px; background:linear-gradient(90deg,#9a3412 0%,#c2410c 50%,#9a3412 100%); }
+.site-head { background:var(--card); border-bottom:1px solid var(--border); padding:0 24px; }
+.head-inner { max-width:900px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:56px; }
+.brand { text-decoration:none; display:flex; flex-direction:column; }
+.brand-mark { font-family:'DM Serif Display',serif; font-size:1.1rem; color:var(--ink); }
+.brand-sub { font-size:11px; color:var(--ink-3); letter-spacing:.04em; }
+.head-course { font-size:13px; color:var(--ink-2); }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 80px; }
+.sol-header { margin-bottom:36px; padding-bottom:24px; border-bottom:1.5px solid var(--border); }
+.sol-title { font-family:'DM Serif Display',Georgia,serif; font-size:2rem; margin-bottom:6px; }
+.sol-sub { font-size:14px; color:var(--ink-2); margin-bottom:14px; }
+.badge { font-size:11px; font-weight:600; padding:3px 11px; border-radius:20px; letter-spacing:.05em; text-transform:uppercase; display:inline-block; }
+.b-sol { background:#1e40af; color:#fff; }
+.back-link { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--accent); text-decoration:none; padding:7px 14px; border:1.5px solid var(--accent-bdr); border-radius:var(--r-sm); background:var(--accent-bg); transition:background .12s; }
+.back-link:hover { background:var(--accent-mid); color:#fff; border-color:var(--accent-mid); }
+.exercise { margin-bottom:32px; padding-bottom:32px; border-bottom:1px solid var(--border); scroll-margin-top:20px; }
+.exercise:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+.ex-head { display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; }
+.ex-num { min-width:30px; height:30px; background:var(--accent-mid); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; flex-shrink:0; }
+.ex-name { font-weight:600; font-size:15px; color:var(--ink); }
+.ex-enunciat { font-size:14px; color:var(--ink); margin-bottom:14px; line-height:1.6; }
+.ex-enunciat code { font-family:'JetBrains Mono',monospace; font-size:12px; background:var(--accent-bg); padding:1px 6px; border-radius:3px; color:var(--accent); }
+.ri-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 15px; border:1.5px solid var(--accent-bdr); border-radius:var(--r-sm); background:var(--accent-bg); color:var(--accent); cursor:pointer; font-size:12px; font-family:'DM Sans',sans-serif; font-weight:600; transition:background .12s,color .12s,border-color .12s; }
+.ri-btn:hover { background:var(--accent-mid); color:#fff; border-color:var(--accent-mid); }
+.ri-ans { display:none; margin-top:10px; padding:16px 18px; background:var(--accent-bg); border-radius:var(--r-sm); }
+.ri-ans.show { display:block; }
+.ri-ans-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-mid); margin-bottom:8px; }
+.ri-note { font-size:13px; color:var(--ink-2); margin-top:10px; line-height:1.55; }
+.sql-out { font-family:'JetBrains Mono',monospace; font-size:13px; background:var(--code-bg); color:var(--code-text); padding:16px 20px; border-radius:var(--r-sm); line-height:1.8; white-space:pre; display:block; overflow-x:auto; }
+.site-foot { border-top:1px solid var(--border); padding:20px 24px; margin-top:48px; }
+.foot-inner { max-width:900px; margin:0 auto; display:flex; justify-content:space-between; font-size:12px; color:var(--ink-3); flex-wrap:wrap; gap:8px; }
+.kw { color:#fbbf24; font-weight:500; }
+.fn { color:#a78bfa; }
+.str { color:#4ade80; }
+.num { color:#f472b6; }
+.cmt { color:#64748b; font-style:italic; }
+.sec-title { font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--ink); margin:8px 0 20px; padding-bottom:10px; border-bottom:1.5px solid var(--border); }
+.exercise + .sec-title { margin-top:40px; }
+.ri-text { font-size:14px; color:var(--ink); line-height:1.65; background:var(--card); border:1px solid var(--accent-bdr); border-radius:var(--r-sm); padding:14px 18px; }
+.ex-enunciat ul { font-size:14px; }
+.ri-note code, .ri-text code { font-family:'JetBrains Mono',monospace; font-size:12px; }
+.typ { color:#38bdf8; }
+.sec-intro { font-size:14px; color:var(--ink-2); margin:-8px 0 22px; }
+.sub-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-mid); margin:28px 0 16px; }
+.ex-enunciat .wl { margin-bottom:6px; overflow-wrap:anywhere; }
+.ex-enunciat .wl.l1 { padding-left:16px; } .ex-enunciat .wl.l2 { padding-left:34px; } .ex-enunciat .wl.l3 { padding-left:52px; }
+.ex-enunciat .wl.bul::before { content:'•'; color:var(--accent-mid); margin-right:8px; }
+.wpre { font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#f5f5f4; color:var(--ink); border:1px solid var(--border); padding:12px 16px; border-radius:var(--r-sm); line-height:1.6; white-space:pre; overflow-x:auto; margin:8px 0 12px; }
+.wfig { margin:10px 0 14px; }
+.wfig img { width:100%; height:auto; border:1px solid var(--border); border-radius:var(--r-sm); background:#fff; display:block; }
+.ri-text ul { margin:8px 0 0 20px; }
+.ri-text li { margin-bottom:4px; }
+.ex-head > div:last-child { min-width:0; }
+</style>
+</head>
+<body>
+<div class="merce-top"></div>
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="M0484_Solucions.html"><span class="brand-mark">La Mercè</span><span class="brand-sub">Formació Professional</span></a>
+    <div class="head-course">MP0484 · Bases de dades · DAW</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="sol-header">
+    <div style="margin-bottom:14px">
+      <a class="back-link" href="AEA3_PLSQL_solucions.html">&#8592; Tornar a l'índex de l'AEA3</a>
+    </div>
+    <span class="badge b-sol">SOLUCIONS</span>
+    <h1 class="sol-title" style="margin-top:10px">Tema 4 — Cursors explícits</h1>
+    <p class="sol-sub">Conceptes fonamentals · OPEN · FETCH · CLOSE · %NOTFOUND · %ROWCOUNT · FOR de cursor · cursors amb paràmetres · Oracle PL/SQL</p>
+  </div>
+  <div id="ex-body"></div>
+</div>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>Institut La Mercè · Formació Professional</span>
+    <span>Cicle DAW · MP0484 Bases de dades · Curs 2025&#8211;2026</span>
+  </div>
+</footer>
+
+<script>
+function cPL(src){
+  var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  return src.split(/(\/\*[\s\S]*?\*\/|--[^\n]*|'[^'\n]*')/).map(function(t,i){
+    if(i%2) return (t.charAt(0)==="'") ? '<span class="str">'+esc(t)+'</span>' : '<span class="cmt">'+esc(t)+'</span>';
+    t=esc(t);
+    t=t.replace(/\b(\d+\.?\d*)\b/g,'<span class="num">$1</span>');
+    t=t.replace(/\b(DECLARE|BEGIN|END|EXCEPTION|IS|AS|RETURN|CREATE\s+OR\s+REPLACE|CREATE|PROCEDURE|FUNCTION|PACKAGE\s+BODY|PACKAGE|TRIGGER|CURSOR|TYPE|RECORD|TABLE|INDEX\s+BY|IF|THEN|ELSIF|ELSE|CASE|WHEN|LOOP|EXIT|WHILE|FOR|IN|REVERSE|RAISE|RAISE_APPLICATION_ERROR|PRAGMA|EXCEPTION_INIT|SELECT|DISTINCT|FROM|WHERE|JOIN|ON|ORDER\s+BY|AND|OR|NOT|BETWEEN|INTO|INSERT|UPDATE|DELETE|SET|VALUES|COMMIT|ROLLBACK|NULL|TRUE|FALSE|BEFORE|AFTER|INSTEAD\s+OF|EACH|ROW|OF|OPEN|FETCH|CLOSE|EXECUTE|DROP|ALTER|ADD|CONSTANT|DEFAULT|OUT|CALL|VARIABLE|PRINT|SERVEROUTPUT|GRANT|DIRECTORY|EXISTS|DESC)\b/gi,'<span class="kw">$1</span>');
+    t=t.replace(/(%TYPE|%ROWTYPE|%FOUND|%NOTFOUND|%ROWCOUNT|%ISOPEN)\b|\b(VARCHAR2|NUMBER|DATE|BOOLEAN|PLS_INTEGER|BINARY_INTEGER)\b/gi,function(m){return '<span class="typ">'+m+'</span>';});
+    t=t.replace(/\b(DBMS_OUTPUT\.PUT_LINE|UTL_FILE\.[A-Z_]+|SQLERRM|SQLCODE|NVL|TO_CHAR|TO_NUMBER|SYSDATE|ROUND|TRUNC|UPPER|SUBSTR|COUNT|AVG|MAX|RPAD|LPAD|NEXTVAL)\b/gi,'<span class="fn">$1</span>');
+    return t;
+  }).join('');
+}
+function reveal(btn,id){
+  document.getElementById(id).classList.add('show');
+  btn.style.display='none';
+}
+function openFromHash(){
+  var hash=location.hash.slice(1);
+  if(!hash) return;
+  var target=document.getElementById(hash);
+  if(!target) return;
+  var btn=target.querySelector('.ri-btn');
+  var ans=target.querySelector('.ri-ans');
+  if(btn && ans){ ans.classList.add('show'); btn.style.display='none'; }
+  setTimeout(function(){ target.scrollIntoView({behavior:'smooth',block:'start'}); },150);
+}
+window.addEventListener('load', openFromHash);
+window.addEventListener('hashchange', openFromHash);
+
+var EXDATA = [
+ {
+  "sec": "Ús de cursors explícits",
+  "n": 1,
+  "txt": "<p class=\"wl\">Crea un bloc PL/SQL que realitzi les següents accions:</p>\n<p class=\"wl l1\">a) En la secció de declaracions, declara e inicialitza una variable anomenada v_deptno de tipus NUMBER. Assigna-li un valor de departament vàlid (consulta els valors de la taula del pas d).</p>\n<p class=\"wl l1\">b) Declara un cursor anomenat c_emp_cursor, que recuperi last_name, salary i mangager_id dels empleats que treballen en el departament especificat en v_deptno.</p>\n<p class=\"wl l1\">c) En la secció executable, utilitza el bucle FOR de cursor per realitzar operacions en les dades recuperades. Si el salari de l'empleat es menor que 5000 i el identificador de su superior (manager_id) es 101 0 124, apareix el missatge \"&lt;&lt;last_name&gt;&gt; Due for a raise\". En cas contrari, apareix el missatge \"&lt;&lt;last_name&gt;&gt; Not Due for a raise\"</p>\n<p class=\"wl l1\">d) Prova el bloc PL/SQL per als següents cassos:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_UCE_1.png\" alt=\"Us de cursors explícits\" style=\"max-width:400px\" loading=\"lazy\"></figure>",
+  "intro": "<p class=\"wl l0\">En aquest tema, resoldràs dos exercicis:</p>\n<p class=\"wl l0 bul\">Primer, utilitzaràs un cursor explícit per processar un nombre de files d'una taula i omplir una altra taula amb els resultats mitjançant un bucle FOR de cursos.</p>\n<p class=\"wl l0 bul\">Desprès, escriuràs un bloc PL/SQL que processi la informació amb dos cursors, incloent un que utilitzi un paràmetre.</p>",
+  "sol": "SET SERVEROUTPUT ON\n\nDECLARE\n  v_deptno  NUMBER := 10;\n\n  CURSOR c_emp_cursor IS\n    SELECT last_name, salary, manager_id\n    FROM   employees\n    WHERE  department_id = v_deptno;\nBEGIN\n  FOR emp_record IN c_emp_cursor LOOP\n    IF emp_record.salary < 5000 AND emp_record.manager_id IN (101, 124) THEN\n      DBMS_OUTPUT.PUT_LINE(emp_record.last_name || ' Due for a raise');\n    ELSE\n      DBMS_OUTPUT.PUT_LINE(emp_record.last_name || ' Not Due for a raise');\n    END IF;\n  END LOOP;\nEND;\n/",
+  "note": "Per provar els altres casos, canvieu el valor de <code>v_deptno</code> per 20, 50 i 80. El bucle <code>FOR</code> de cursor obre el cursor, fa els <code>FETCH</code>, declara <code>emp_record</code> i tanca el cursor automàticament."
+ },
+ {
+  "sec": "Ús de cursors explícits",
+  "n": 2,
+  "txt": "<p class=\"wl\">A continuació, escriu un bloc PL/SQL que declari i utilitzi dos cursors: un sense paràmetre i un altre amb paràmetre. El primer cursor recupera el número de departament i el nom del departament de la taula departaments per a tots els departaments que tinguin un identificador menor que 100. El segon cursor rep el número de departament com a paràmetre i recupera els detalls dels empleats que treballen en aquest departament i amb un employee_id menor de 120.</p>\n<p class=\"wl l1\">a) Declara un cursor c_dept_cursor per reuperar department_id i department_name per als departaments amb department_id menor que 100. Ordena per department_id.</p>\n<p class=\"wl l1\">b) Declara un altre cursor c_emp_curosr que prengui el número de departament com a paràmetre i recuperi les següents dades: last_name, job_id, hire_date i salary dels empleats que treballen en aquest departament, amb employee_id inferior a 120.</p>\n<p class=\"wl l1\">c) Declara les variables que contenen els valors recuperats de cada cursor. Utilitza l'atribut %TYPE per declara les variables.</p>\n<p class=\"wl l1\">d) Obre c_dept_cursor, utilitza un bucle simple i recupera els valors en les variables declarades. Mostra el número i el nom del departament. Utilitza l'atribut de cursor adequat per sortir del bucle.</p>\n<p class=\"wl l1\">e) Obre c_emp_cursor transferint el número de departament actual com a paràmetre. Inicia un altre bucle i recupera els valors de emp_cursor en les variables e imprimeix tots els detalls recuperats en la taula employees.</p>\n<p class=\"wl l1\"><strong>Nota</strong></p>\n<p class=\"wl l1 bul\">Comprova si c_emp_cursor ja està obert abans d'obrir-lo.</p>\n<p class=\"wl l1 bul\">Utilitza l'atribut de cursor adequat per a la condició de sortida.</p>\n<p class=\"wl l1 bul\">Quan termina el bucle, imprimeix una línia desprès de haver mostrat els detalls de cada departament i tanca c_emp_cursor.</p>\n<p class=\"wl l1\">f) Finalitza el primer bucle i tanca c_dept_cursor. A continuació, finalitza la secció executable.</p>\n<p class=\"wl l1\">g) Executa el script. La sortida d'exemple és la següent:</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_UCE_2.png\" alt=\"Us de cursors explícits\" style=\"max-width:550px\" loading=\"lazy\"></figure>",
+  "sol": "SET SERVEROUTPUT ON\n\nDECLARE\n  CURSOR c_dept_cursor IS\n    SELECT department_id, department_name\n    FROM   departments\n    WHERE  department_id < 100\n    ORDER BY department_id;\n\n  CURSOR c_emp_cursor (p_deptno NUMBER) IS\n    SELECT last_name, job_id, hire_date, salary\n    FROM   employees\n    WHERE  department_id = p_deptno\n    AND    employee_id < 120;\n\n  v_deptno    departments.department_id%TYPE;\n  v_dname     departments.department_name%TYPE;\n  v_ename     employees.last_name%TYPE;\n  v_job       employees.job_id%TYPE;\n  v_hiredate  employees.hire_date%TYPE;\n  v_sal       employees.salary%TYPE;\nBEGIN\n  OPEN c_dept_cursor;\n  LOOP\n    FETCH c_dept_cursor INTO v_deptno, v_dname;\n    EXIT WHEN c_dept_cursor%NOTFOUND;\n\n    DBMS_OUTPUT.PUT_LINE('Department Number : ' || v_deptno ||\n                         '  Department Name : ' || v_dname);\n\n    IF c_emp_cursor%ISOPEN THEN\n      CLOSE c_emp_cursor;\n    END IF;\n\n    OPEN c_emp_cursor(v_deptno);\n    LOOP\n      FETCH c_emp_cursor INTO v_ename, v_job, v_hiredate, v_sal;\n      EXIT WHEN c_emp_cursor%NOTFOUND;\n      DBMS_OUTPUT.PUT_LINE(v_ename || '  ' || v_job || '  ' ||\n                           v_hiredate || '  ' || v_sal);\n    END LOOP;\n    DBMS_OUTPUT.PUT_LINE('----------------------------------------------');\n    CLOSE c_emp_cursor;\n  END LOOP;\n  CLOSE c_dept_cursor;\nEND;\n/",
+  "note": "El segon cursor rep el departament com a paràmetre i s'obre una vegada per a cada departament. Cal tancar-lo abans de tornar-lo a obrir; si s'obre un cursor ja obert dona l'error <code>CURSOR_ALREADY_OPEN</code>."
+ },
+ {
+  "sec": "Ús de cursors explícits",
+  "n": 3,
+  "txt": "<p class=\"wl\">Crea un bloc PL/SQL que utilitzi un cursor explícit per determinar los n salaris més alts dels empleats.</p>\n<p class=\"wl l1\">a) Executa el scrilpt lab_07-2.sql per crear la taula top_salaries per emmagatzemar els salaris dels empleats.</p>\n<pre class=\"wpre\">CREATE TABLE top_salaries(\n  salary NUMBER(7,2));</pre>\n<p class=\"wl l1\">b) En la secció declaracions, declara la variable v_num del tipus NUMBER que contengui el número n, que representa els n salaris més alts de la taula employees. Per exemple, per veure els cinc salaris més alts de la taula, introdueix un 5. Declara un altra variable sal del tipus employees.salary. Declara un cursor, c_emp_cursor, que recuperi els salaris dels empleats en ordre descendent.</p>\n<p class=\"wl l1\">Recorda que els salaris no han de estar duplicats.</p>\n<p class=\"wl l1\">c) En la secció executable, obre un bucle, recupera els n salaris principals e afegeix-los a la taula top_salaris. Pots utilitzar un bucle simple per realitzar operacions amb les dades. A més a més, utilitza els atributs %ROWCOUNT i %FOUND per a la condició de sortida.</p>\n<p class=\"wl l1\"><strong>Nota:</strong> assegura't d'agregar una condició de sortida per evitar un bucle infinit.</p>\n<p class=\"wl l1\">d) Desprès d'afegir-los en la taula top_salaries. mostra les files amb una sentència SELECT. La sortida que es mostra presenta els cinc salaris més alts de la taula employees.</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_UCE_3.png\" alt=\"Us de cursors explícits\" style=\"max-width:200px\" loading=\"lazy\"></figure>\n<p class=\"wl l1\">e) Prova diferents cassos especials, com v_num = 0 o amb un v_num més gran que el nombre d'empleats de la taul employees. Buida la taula top_salaries després de cada prova.</p>",
+  "sol": "CREATE TABLE top_salaries (\n  salary NUMBER(7,2));\n\nDECLARE\n  v_num  NUMBER(3) := 5;\n  v_sal  employees.salary%TYPE;\n\n  CURSOR c_emp_cursor IS\n    SELECT DISTINCT salary\n    FROM   employees\n    ORDER BY salary DESC;\nBEGIN\n  OPEN c_emp_cursor;\n  FETCH c_emp_cursor INTO v_sal;\n  WHILE c_emp_cursor%ROWCOUNT <= v_num AND c_emp_cursor%FOUND LOOP\n    INSERT INTO top_salaries (salary)\n    VALUES (v_sal);\n    FETCH c_emp_cursor INTO v_sal;\n  END LOOP;\n  CLOSE c_emp_cursor;\nEND;\n/\nSELECT *\nFROM   top_salaries;\n\nDELETE FROM top_salaries;",
+  "note": "<code>DISTINCT</code> evita salaris repetits. <code>%ROWCOUNT</code> compta les files llegides fins ara i <code>%FOUND</code> atura el bucle si no queden més files. Amb <code>v_num = 0</code> no s'insereix res; amb un valor més gran que el nombre de salaris diferents s'hi insereixen tots. Buideu la taula amb el <code>DELETE</code> entre prova i prova."
+ }
+];
+
+var TOPIC = 'aea3t4';
+var lastSec = null, lastSub = null;
+
+EXDATA.forEach(function(ex, k) {
+  var c = document.getElementById('ex-body');
+  if (ex.sec !== lastSec) {
+    var h = document.createElement('h2');
+    h.className = 'sec-title';
+    h.textContent = ex.sec;
+    c.appendChild(h);
+    lastSec = ex.sec; lastSub = null;
+  }
+  if (ex.sub && ex.sub !== lastSub) {
+    var h3 = document.createElement('h3');
+    h3.className = 'sub-title';
+    h3.textContent = ex.sub;
+    c.appendChild(h3);
+    lastSub = ex.sub;
+  }
+  if (ex.intro) {
+    var p = document.createElement('div');
+    p.className = 'sec-intro';
+    p.innerHTML = ex.intro;
+    c.appendChild(p);
+  }
+  var id = k + 1;
+  var div = document.createElement('div');
+  div.className = 'exercise';
+  div.id = TOPIC + '-ex' + id;
+  var note = ex.note ? '<div class="ri-note">'+ex.note+'</div>' : '';
+  var ansId = 'ans_' + TOPIC + '_' + id;
+  var sqlId = 'sql_' + TOPIC + '_' + id;
+  div.innerHTML =
+    '<div class="ex-head">' +
+      '<div class="ex-num">' + ex.n + '</div>' +
+      '<div><div class="ex-name">Exercici ' + ex.n + '</div></div>' +
+    '</div>' +
+    '<div class="ex-enunciat">' + ex.txt + '</div>' +
+    '<button class="ri-btn" onclick="reveal(this,\'' + ansId + '\')">&#9654; Veure soluci&#243;</button>' +
+    '<div class="ri-ans" id="' + ansId + '">' +
+      '<div class="ri-ans-label">Soluci&#243;</div>' +
+      (ex.sol ? '<code class="sql-out" id="' + sqlId + '"></code>' : '<div class="ri-text">' + ex.text + '</div>') +
+      note +
+    '</div>';
+  c.appendChild(div);
+  var sqlEl = document.getElementById(sqlId);
+  if (sqlEl) sqlEl.innerHTML = cPL(ex.sol);
+});
+</script>
+</body>
+</html>

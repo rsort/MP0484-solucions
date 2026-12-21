@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solucions — Paquets (PACKAGE) · AEA3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#f7f5f0; --card:#ffffff; --ink:#1c1917; --ink-2:#57534e; --ink-3:#a8a29e;
+  --border:#e7e5e4; --accent:#9a3412; --accent-mid:#c2410c; --accent-bg:#fff7ed; --accent-bdr:#fed7aa;
+  --blue:#1e40af; --blue-bg:#eff6ff; --blue-bdr:#bfdbfe;
+  --green:#166534; --green-bg:#f0fdf4; --green-bdr:#bbf7d0;
+  --red:#991b1b; --red-bg:#fef2f2; --red-bdr:#fecaca;
+  --code-bg:#1e293b; --code-text:#e2e8f0; --r:10px; --r-sm:6px;
+}
+body { font-family:'DM Sans',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px; }
+.merce-top { height:5px; background:linear-gradient(90deg,#9a3412 0%,#c2410c 50%,#9a3412 100%); }
+.site-head { background:var(--card); border-bottom:1px solid var(--border); padding:0 24px; }
+.head-inner { max-width:900px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:56px; }
+.brand { text-decoration:none; display:flex; flex-direction:column; }
+.brand-mark { font-family:'DM Serif Display',serif; font-size:1.1rem; color:var(--ink); }
+.brand-sub { font-size:11px; color:var(--ink-3); letter-spacing:.04em; }
+.head-course { font-size:13px; color:var(--ink-2); }
+.wrap { max-width:900px; margin:0 auto; padding:24px 24px 80px; }
+.sol-header { margin-bottom:36px; padding-bottom:24px; border-bottom:1.5px solid var(--border); }
+.sol-title { font-family:'DM Serif Display',Georgia,serif; font-size:2rem; margin-bottom:6px; }
+.sol-sub { font-size:14px; color:var(--ink-2); margin-bottom:14px; }
+.badge { font-size:11px; font-weight:600; padding:3px 11px; border-radius:20px; letter-spacing:.05em; text-transform:uppercase; display:inline-block; }
+.b-sol { background:#1e40af; color:#fff; }
+.back-link { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--accent); text-decoration:none; padding:7px 14px; border:1.5px solid var(--accent-bdr); border-radius:var(--r-sm); background:var(--accent-bg); transition:background .12s; }
+.back-link:hover { background:var(--accent-mid); color:#fff; border-color:var(--accent-mid); }
+.exercise { margin-bottom:32px; padding-bottom:32px; border-bottom:1px solid var(--border); scroll-margin-top:20px; }
+.exercise:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+.ex-head { display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; }
+.ex-num { min-width:30px; height:30px; background:var(--accent-mid); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; flex-shrink:0; }
+.ex-name { font-weight:600; font-size:15px; color:var(--ink); }
+.ex-enunciat { font-size:14px; color:var(--ink); margin-bottom:14px; line-height:1.6; }
+.ex-enunciat code { font-family:'JetBrains Mono',monospace; font-size:12px; background:var(--accent-bg); padding:1px 6px; border-radius:3px; color:var(--accent); }
+.ri-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 15px; border:1.5px solid var(--accent-bdr); border-radius:var(--r-sm); background:var(--accent-bg); color:var(--accent); cursor:pointer; font-size:12px; font-family:'DM Sans',sans-serif; font-weight:600; transition:background .12s,color .12s,border-color .12s; }
+.ri-btn:hover { background:var(--accent-mid); color:#fff; border-color:var(--accent-mid); }
+.ri-ans { display:none; margin-top:10px; padding:16px 18px; background:var(--accent-bg); border-radius:var(--r-sm); }
+.ri-ans.show { display:block; }
+.ri-ans-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-mid); margin-bottom:8px; }
+.ri-note { font-size:13px; color:var(--ink-2); margin-top:10px; line-height:1.55; }
+.sql-out { font-family:'JetBrains Mono',monospace; font-size:13px; background:var(--code-bg); color:var(--code-text); padding:16px 20px; border-radius:var(--r-sm); line-height:1.8; white-space:pre; display:block; overflow-x:auto; }
+.site-foot { border-top:1px solid var(--border); padding:20px 24px; margin-top:48px; }
+.foot-inner { max-width:900px; margin:0 auto; display:flex; justify-content:space-between; font-size:12px; color:var(--ink-3); flex-wrap:wrap; gap:8px; }
+.kw { color:#fbbf24; font-weight:500; }
+.fn { color:#a78bfa; }
+.str { color:#4ade80; }
+.num { color:#f472b6; }
+.cmt { color:#64748b; font-style:italic; }
+.sec-title { font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--ink); margin:8px 0 20px; padding-bottom:10px; border-bottom:1.5px solid var(--border); }
+.exercise + .sec-title { margin-top:40px; }
+.ri-text { font-size:14px; color:var(--ink); line-height:1.65; background:var(--card); border:1px solid var(--accent-bdr); border-radius:var(--r-sm); padding:14px 18px; }
+.ex-enunciat ul { font-size:14px; }
+.ri-note code, .ri-text code { font-family:'JetBrains Mono',monospace; font-size:12px; }
+.typ { color:#38bdf8; }
+.sec-intro { font-size:14px; color:var(--ink-2); margin:-8px 0 22px; }
+.sub-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-mid); margin:28px 0 16px; }
+.ex-enunciat .wl { margin-bottom:6px; overflow-wrap:anywhere; }
+.ex-enunciat .wl.l1 { padding-left:16px; } .ex-enunciat .wl.l2 { padding-left:34px; } .ex-enunciat .wl.l3 { padding-left:52px; }
+.ex-enunciat .wl.bul::before { content:'•'; color:var(--accent-mid); margin-right:8px; }
+.wpre { font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#f5f5f4; color:var(--ink); border:1px solid var(--border); padding:12px 16px; border-radius:var(--r-sm); line-height:1.6; white-space:pre; overflow-x:auto; margin:8px 0 12px; }
+.wfig { margin:10px 0 14px; }
+.wfig img { width:100%; height:auto; border:1px solid var(--border); border-radius:var(--r-sm); background:#fff; display:block; }
+.ri-text ul { margin:8px 0 0 20px; }
+.ri-text li { margin-bottom:4px; }
+.ex-head > div:last-child { min-width:0; }
+</style>
+</head>
+<body>
+<div class="merce-top"></div>
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="M0484_Solucions.html"><span class="brand-mark">La Mercè</span><span class="brand-sub">Formació Professional</span></a>
+    <div class="head-course">MP0484 · Bases de dades · DAW</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="sol-header">
+    <div style="margin-bottom:14px">
+      <a class="back-link" href="AEA3_PLSQL_solucions.html">&#8592; Tornar a l'índex de l'AEA3</a>
+    </div>
+    <span class="badge b-sol">SOLUCIONS</span>
+    <h1 class="sol-title" style="margin-top:10px">Tema 8 — Paquets (PACKAGE)</h1>
+    <p class="sol-sub">Desenvolupament d&#x27;unitats de programa · Especificació i cos · públic i privat · sobrecàrrega · inicialització · UTL_FILE · Oracle PL/SQL</p>
+  </div>
+  <div id="ex-body"></div>
+</div>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span>Institut La Mercè · Formació Professional</span>
+    <span>Cicle DAW · MP0484 Bases de dades · Curs 2025&#8211;2026</span>
+  </div>
+</footer>
+
+<script>
+function cPL(src){
+  var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  return src.split(/(\/\*[\s\S]*?\*\/|--[^\n]*|'[^'\n]*')/).map(function(t,i){
+    if(i%2) return (t.charAt(0)==="'") ? '<span class="str">'+esc(t)+'</span>' : '<span class="cmt">'+esc(t)+'</span>';
+    t=esc(t);
+    t=t.replace(/\b(\d+\.?\d*)\b/g,'<span class="num">$1</span>');
+    t=t.replace(/\b(DECLARE|BEGIN|END|EXCEPTION|IS|AS|RETURN|CREATE\s+OR\s+REPLACE|CREATE|PROCEDURE|FUNCTION|PACKAGE\s+BODY|PACKAGE|TRIGGER|CURSOR|TYPE|RECORD|TABLE|INDEX\s+BY|IF|THEN|ELSIF|ELSE|CASE|WHEN|LOOP|EXIT|WHILE|FOR|IN|REVERSE|RAISE|RAISE_APPLICATION_ERROR|PRAGMA|EXCEPTION_INIT|SELECT|DISTINCT|FROM|WHERE|JOIN|ON|ORDER\s+BY|AND|OR|NOT|BETWEEN|INTO|INSERT|UPDATE|DELETE|SET|VALUES|COMMIT|ROLLBACK|NULL|TRUE|FALSE|BEFORE|AFTER|INSTEAD\s+OF|EACH|ROW|OF|OPEN|FETCH|CLOSE|EXECUTE|DROP|ALTER|ADD|CONSTANT|DEFAULT|OUT|CALL|VARIABLE|PRINT|SERVEROUTPUT|GRANT|DIRECTORY|EXISTS|DESC)\b/gi,'<span class="kw">$1</span>');
+    t=t.replace(/(%TYPE|%ROWTYPE|%FOUND|%NOTFOUND|%ROWCOUNT|%ISOPEN)\b|\b(VARCHAR2|NUMBER|DATE|BOOLEAN|PLS_INTEGER|BINARY_INTEGER)\b/gi,function(m){return '<span class="typ">'+m+'</span>';});
+    t=t.replace(/\b(DBMS_OUTPUT\.PUT_LINE|UTL_FILE\.[A-Z_]+|SQLERRM|SQLCODE|NVL|TO_CHAR|TO_NUMBER|SYSDATE|ROUND|TRUNC|UPPER|SUBSTR|COUNT|AVG|MAX|RPAD|LPAD|NEXTVAL)\b/gi,'<span class="fn">$1</span>');
+    return t;
+  }).join('');
+}
+function reveal(btn,id){
+  document.getElementById(id).classList.add('show');
+  btn.style.display='none';
+}
+function openFromHash(){
+  var hash=location.hash.slice(1);
+  if(!hash) return;
+  var target=document.getElementById(hash);
+  if(!target) return;
+  var btn=target.querySelector('.ri-btn');
+  var ans=target.querySelector('.ri-ans');
+  if(btn && ans){ ans.classList.add('show'); btn.style.display='none'; }
+  setTimeout(function(){ target.scrollIntoView({behavior:'smooth',block:'start'}); },150);
+}
+window.addEventListener('load', openFromHash);
+window.addEventListener('hashchange', openFromHash);
+
+var EXDATA = [
+ {
+  "sec": "Creació de paquets",
+  "n": 1,
+  "txt": "<p class=\"wl\">Crea una especificació del paquet i un cos del paquet anomenat JOB_PKG, amb una còpia dels procediments ADD_JOB, UPD_JOB i DEL_JOB, així com la seva funció GET_JOB.</p>\n<p class=\"wl l0\"><strong>Nota:</strong> Utilitza el codi dels procediments i les funcions guardats prèviament al crear el paquet. Pots copiar el codi d'un procediment o una funció per a, a continuació, enganxar-lo en la secció adequada del paquet.</p>\n<p class=\"wl l1\">a) Crea l'especificació del paquet, inclosos els procediments i les capçaleres de funció com a construccions públiques.</p>\n<p class=\"wl l1\">b) Crea el cos del paquet amb les implantacions de cada un dels subprogrames.</p>\n<p class=\"wl l1\">c) Suprimeix els procediments i funció autònoms següents que acabes d'empaquetar amb els nodes Procedures i Functions del arbre Object Navigation:</p>\n<p class=\"wl l2\">i) Els procedimients ADD_JOB, UPD_JOB i DEL_JOB</p>\n<p class=\"wl l2\">ii) La funció GET_JOB</p>\n<p class=\"wl l1\">d) Crida al procediment empaquetat ADD_JOB transferint-li com a paràmetres els valors IT_SYSAN i SYSTEMS ANALYST.</p>\n<p class=\"wl l1\">e) Consulta la taula JOBS per a veure el resultat.</p>\n<figure class=\"wfig\"><img src=\"img/plsql/M2UF3_paquets_1.png\" alt=\"Paquets\" style=\"max-width:500px\" loading=\"lazy\"></figure>",
+  "intro": "<p class=\"wl l0\">En aquesta pràctica. crearàs cossos i especificacions de paquets. A continuació, cridaràs a les construccions dels paquets amb dades d'exemple.</p>",
+  "sol": "CREATE OR REPLACE PACKAGE job_pkg IS\n  PROCEDURE add_job (p_jobid jobs.job_id%TYPE, p_jobtitle jobs.job_title%TYPE);\n  PROCEDURE del_job (p_jobid jobs.job_id%TYPE);\n  FUNCTION  get_job (p_jobid IN jobs.job_id%TYPE) RETURN jobs.job_title%TYPE;\n  PROCEDURE upd_job (p_jobid IN jobs.job_id%TYPE, p_jobtitle IN jobs.job_title%TYPE);\nEND job_pkg;\n/\n\nCREATE OR REPLACE PACKAGE BODY job_pkg IS\n  PROCEDURE add_job (p_jobid jobs.job_id%TYPE, p_jobtitle jobs.job_title%TYPE) IS\n  BEGIN\n    INSERT INTO jobs (job_id, job_title)\n    VALUES (p_jobid, p_jobtitle);\n    COMMIT;\n  END add_job;\n\n  PROCEDURE del_job (p_jobid jobs.job_id%TYPE) IS\n  BEGIN\n    DELETE FROM jobs WHERE job_id = p_jobid;\n    IF SQL%NOTFOUND THEN\n      RAISE_APPLICATION_ERROR(-20203, 'No jobs deleted.');\n    END IF;\n  END del_job;\n\n  FUNCTION get_job (p_jobid IN jobs.job_id%TYPE) RETURN jobs.job_title%TYPE IS\n    v_title jobs.job_title%TYPE;\n  BEGIN\n    SELECT job_title INTO v_title FROM jobs WHERE job_id = p_jobid;\n    RETURN v_title;\n  END get_job;\n\n  PROCEDURE upd_job (p_jobid IN jobs.job_id%TYPE, p_jobtitle IN jobs.job_title%TYPE) IS\n  BEGIN\n    UPDATE jobs SET job_title = p_jobtitle WHERE job_id = p_jobid;\n    IF SQL%NOTFOUND THEN\n      RAISE_APPLICATION_ERROR(-20202, 'No job updated.');\n    END IF;\n  END upd_job;\nEND job_pkg;\n/\n\nDROP PROCEDURE add_job;\nDROP PROCEDURE upd_job;\nDROP PROCEDURE del_job;\nDROP FUNCTION get_job;\n\nEXECUTE job_pkg.add_job('IT_SYSAN', 'Systems Analyst')\n\nSELECT *\nFROM   jobs\nWHERE  job_id = 'IT_SYSAN';",
+  "note": "L'especificació declara la part pública; el cos conté la implementació. Un cop empaquetats, els subprogrames independents ja no calen i s'esborren. Des de fora es criden amb <code>paquet.subprograma</code>."
+ },
+ {
+  "sec": "Creació de paquets",
+  "n": 2,
+  "txt": "<p class=\"wl\">Crea i crida un paquet que contingui construccions públiques i privades.</p>\n<p class=\"wl l1\">a) Crea una especificació del paquet i un cos del paquet anomenats EMP_PKG, que contingui els següents procediments i funció creats anteriorment:</p>\n<p class=\"wl l2\">i) Procediment ADD_EMPLOYEE com a construcció pública</p>\n<p class=\"wl l2\">ii) Procedimient GET_EMPLOYEE com a construcció pública</p>\n<p class=\"wl l2\">iii) Funció VALID_DEPTID com a construcció privada</p>\n<p class=\"wl l1\">b) Crida al procediment EMP_PKG.ADD_EMPLOYEE, amb l'identificador de departament 15 per a l'empleada Jane Harris amb identificador de correu electrònic JAHARRIS. Com l'identificador de departament 15 no existeix, rebràs un missatge d'error com s'especifica en el manegador d'excepcions del procediment.</p>\n<p class=\"wl l1\">c) Crida al procediment empaquetat ADD_EMPLOYEE utilitzant l'identificador de departament 80 per al empleat  David Smith amb l'identificador de correu electònic DASMITH.</p>\n<p class=\"wl l1\">d) Consulta la taula EMPLOYEES per verificar que s'ha afegit el nou empleat.</p>",
+  "sol": "CREATE OR REPLACE PACKAGE emp_pkg IS\n  PROCEDURE add_employee (\n    p_first_name  employees.first_name%TYPE,\n    p_last_name   employees.last_name%TYPE,\n    p_email       employees.email%TYPE,\n    p_job         employees.job_id%TYPE         DEFAULT 'SA_REP',\n    p_mgr         employees.manager_id%TYPE     DEFAULT 145,\n    p_sal         employees.salary%TYPE         DEFAULT 1000,\n    p_comm        employees.commission_pct%TYPE DEFAULT 0,\n    p_deptid      employees.department_id%TYPE  DEFAULT 30);\n  PROCEDURE get_employee (\n    p_empid  IN  employees.employee_id%TYPE,\n    p_sal    OUT employees.salary%TYPE,\n    p_job    OUT employees.job_id%TYPE);\nEND emp_pkg;\n/\n\nCREATE OR REPLACE PACKAGE BODY emp_pkg IS\n  FUNCTION valid_deptid (p_deptid IN departments.department_id%TYPE)\n    RETURN BOOLEAN IS\n    v_dummy PLS_INTEGER;\n  BEGIN\n    SELECT 1\n    INTO   v_dummy\n    FROM   departments\n    WHERE  department_id = p_deptid;\n    RETURN TRUE;\n  EXCEPTION\n    WHEN NO_DATA_FOUND THEN\n      RETURN FALSE;\n  END valid_deptid;\n\n  PROCEDURE add_employee (\n    p_first_name  employees.first_name%TYPE,\n    p_last_name   employees.last_name%TYPE,\n    p_email       employees.email%TYPE,\n    p_job         employees.job_id%TYPE         DEFAULT 'SA_REP',\n    p_mgr         employees.manager_id%TYPE     DEFAULT 145,\n    p_sal         employees.salary%TYPE         DEFAULT 1000,\n    p_comm        employees.commission_pct%TYPE DEFAULT 0,\n    p_deptid      employees.department_id%TYPE  DEFAULT 30) IS\n  BEGIN\n    IF valid_deptid(p_deptid) THEN\n      INSERT INTO employees (employee_id, first_name, last_name, email,\n                             job_id, manager_id, hire_date, salary,\n                             commission_pct, department_id)\n      VALUES (employees_seq.NEXTVAL, p_first_name, p_last_name, p_email,\n              p_job, p_mgr, TRUNC(SYSDATE), p_sal, p_comm, p_deptid);\n    ELSE\n      RAISE_APPLICATION_ERROR(-20204, 'Invalid department ID. Try again.');\n    END IF;\n  END add_employee;\n\n  PROCEDURE get_employee (\n    p_empid  IN  employees.employee_id%TYPE,\n    p_sal    OUT employees.salary%TYPE,\n    p_job    OUT employees.job_id%TYPE) IS\n  BEGIN\n    SELECT salary, job_id\n    INTO   p_sal, p_job\n    FROM   employees\n    WHERE  employee_id = p_empid;\n  END get_employee;\nEND emp_pkg;\n/\n\nDROP PROCEDURE add_employee;\nDROP PROCEDURE get_employee;\nDROP FUNCTION valid_deptid;\n\nEXECUTE emp_pkg.add_employee('Jane', 'Harris', 'JAHARRIS', p_deptid => 15)\nEXECUTE emp_pkg.add_employee('David', 'Smith', 'DASMITH', p_deptid => 80)\n\nSELECT *\nFROM   employees\nWHERE  last_name = 'Smith';",
+  "note": "<code>valid_deptid</code> no surt a l'especificació, per tant és <strong>privada</strong>: només la poden cridar els subprogrames del cos. Com que s'hi fa referència des de <code>add_employee</code>, s'ha de definir abans al cos. La crida amb el departament 15 dona l'error -20204; la del departament 80 insereix David Smith."
+ },
+ {
+  "sec": "Treballar amb paquets",
+  "n": 1,
+  "txt": "<p class=\"wl\">Modifica el codi del paquet EMP_PKG que has creat a la Pràctica 4, pas 2 i sobrecarrega el procediment ADD_EMPLOYEE.</p>\n<p class=\"wl l1\">a) En l'especificació del paquet, afegeix un nou procediment anomenat ADD_EMPLOYEE, que accepti els tres paràmetres següents:</p>\n<p class=\"wl l2\">i) First name</p>\n<p class=\"wl l2\">ii) Last name</p>\n<p class=\"wl l2\">iii) Department ID</p>\n<p class=\"wl l1\">b) Prem Run Script (F5) per crear i compilar el paquet.</p>\n<p class=\"wl l1\">c) Implanta el nou procediment ADD_EMPLOYEE en el cos del paquet, de la següent forma:</p>\n<p class=\"wl l2\">i) Formata la adreça de correu electrònic en caràcters en majúscula, utilitzant la primera lletra del nom concatenat amb les set primeres lletres del cognom.</p>\n<p class=\"wl l2\">ii) El procediment cridarà al procediment ADD_EMPLOYEE existent per realitzar l'operació INSERT real utilitzant els paràmetres i el correu electrònic formatat per proporcionar els valors.</p>\n<p class=\"wl l2\">iii) Prem Run Script per crear el paquet. Compila el paquet.</p>\n<p class=\"wl l1\">d) Crida al nou procediment ADD_EMPLOYEE utilitzant el nom Samuel Joplin per afegir-lo al departament 30.</p>\n<p class=\"wl l1\">e) Confirma que el nou empleat s'ha afegit a la taula EMPLOYEES.</p>",
+  "intro": "<p class=\"wl l0\">En aquesta pràctica, modificaràs el codi del paquet EMP_PKG que has creat anteriorment i, a continuació, sobrecarregaràs el procediment ADD_EMPLOYEE. A continuació crearàs dues funcions sobrecarregades anomenades GET_EMPLOYEE en el paquet EMP_PKG. També afegiràs un procediment públic a EMP_PKG per omplir una taula PL/SQL privada de identificadors de departament vàlids, a més a més de modificar la funció VALID_DEPTID per utilitzar el contingut de la taula PL/SQL privada amb el fi de validar els valors de identificador vàlids. També canviaràs la funció de procesament de validació VALID_DEPTID per utilitzar la taula PL/SQL privada de identificadors de departament. Per últim, reorganitzaràs els subprogrames en el cos i l'especificació del paquet per a que estiguin en seqüència alfabètica.</p>",
+  "sol": "CREATE OR REPLACE PACKAGE emp_pkg IS\n  PROCEDURE add_employee (\n    p_first_name  employees.first_name%TYPE,\n    p_last_name   employees.last_name%TYPE,\n    p_email       employees.email%TYPE,\n    p_job         employees.job_id%TYPE         DEFAULT 'SA_REP',\n    p_mgr         employees.manager_id%TYPE     DEFAULT 145,\n    p_sal         employees.salary%TYPE         DEFAULT 1000,\n    p_comm        employees.commission_pct%TYPE DEFAULT 0,\n    p_deptid      employees.department_id%TYPE  DEFAULT 30);\n  PROCEDURE add_employee (\n    p_first_name  employees.first_name%TYPE,\n    p_last_name   employees.last_name%TYPE,\n    p_deptid      employees.department_id%TYPE);\n  PROCEDURE get_employee (\n    p_empid  IN  employees.employee_id%TYPE,\n    p_sal    OUT employees.salary%TYPE,\n    p_job    OUT employees.job_id%TYPE);\nEND emp_pkg;\n/\n\nCREATE OR REPLACE PACKAGE BODY emp_pkg IS\n  FUNCTION valid_deptid (p_deptid IN departments.department_id%TYPE)\n    RETURN BOOLEAN IS\n    v_dummy PLS_INTEGER;\n  BEGIN\n    SELECT 1\n    INTO   v_dummy\n    FROM   departments\n    WHERE  department_id = p_deptid;\n    RETURN TRUE;\n  EXCEPTION\n    WHEN NO_DATA_FOUND THEN\n      RETURN FALSE;\n  END valid_deptid;\n\n  PROCEDURE add_employee (\n    p_first_name  employees.first_name%TYPE,\n    p_last_name   employees.last_name%TYPE,\n    p_email       employees.email%TYPE,\n    p_job         employees.job_id%TYPE         DEFAULT 'SA_REP',\n    p_mgr         employees.manager_id%TYPE     DEFAULT 145,\n    p_sal         employees.salary%TYPE         DEFAULT 1000,\n    p_comm        employees.commission_pct%TYPE DEFAULT 0,\n    p_deptid      employees.department_id%TYPE  DEFAULT 30) IS\n  BEGIN\n    IF valid_deptid(p_deptid) THEN\n      INSERT INTO employees (employee_id, first_name, last_name, email,\n                             job_id, manager_id, hire_date, salary,\n                             commission_pct, department_id)\n      VALUES (employees_seq.NEXTVAL, p_first_name, p_last_name, p_email,\n              p_job, p_mgr, TRUNC(SYSDATE), p_sal, p_comm, p_deptid);\n    ELSE\n      RAISE_APPLICATION_ERROR(-20204, 'Invalid department ID. Try again.');\n    END IF;\n  END add_employee;\n\n  PROCEDURE add_employee (\n    p_first_name  employees.first_name%TYPE,\n    p_last_name   employees.last_name%TYPE,\n    p_deptid      employees.department_id%TYPE) IS\n    v_email  employees.email%TYPE;\n  BEGIN\n    v_email := UPPER(SUBSTR(p_first_name, 1, 1) || SUBSTR(p_last_name, 1, 7));\n    add_employee(p_first_name, p_last_name, v_email, p_deptid => p_deptid);\n  END add_employee;\n\n  PROCEDURE get_employee (\n    p_empid  IN  employees.employee_id%TYPE,\n    p_sal    OUT employees.salary%TYPE,\n    p_job    OUT employees.job_id%TYPE) IS\n  BEGIN\n    SELECT salary, job_id\n    INTO   p_sal, p_job\n    FROM   employees\n    WHERE  employee_id = p_empid;\n  END get_employee;\nEND emp_pkg;\n/\n\nEXECUTE emp_pkg.add_employee('Samuel', 'Joplin', 30)\n\nSELECT *\nFROM   employees\nWHERE  last_name = 'Joplin';",
+  "note": "És una <strong>sobrecàrrega</strong>: dos procediments amb el mateix nom i paràmetres diferents. Oracle tria quin executa segons el nombre i el tipus dels arguments. El correu generat és <code>SJOPLIN</code>."
+ },
+ {
+  "sec": "Treballar amb paquets",
+  "n": 2,
+  "txt": "<p class=\"wl\">En el paquet EMP_PKG, crea dues funcions sobrecarregades anomenades GET_EMPLOYEE:</p>\n<p class=\"wl l1\">a) En la especificació del paquet, afegeix les següents funcions:</p>\n<p class=\"wl l2\">i) La funció GET_EMPLOYEE que accepta el paràmetre anomenat p_emp_id basat en el tipus employees.employee_id%TYPE. Aquesta funció ha de retornar EMPLOYEES%ROWTYPE.</p>\n<p class=\"wl l2\">ii) La funció GET_EMPLOYEE que accepta el paràmetre anomenat p_family_name de tipus employees.last_name%TYPE. Aquesta funció ha de retornar EMPLOYEES%ROWTYPE.</p>\n<p class=\"wl l1\">b) Prem Run Script per tornar a crear i compilar el paquet.</p>\n<p class=\"wl l1\">c) En el cos del paquet:</p>\n<p class=\"wl l2\">i) Fes la primera funció GET_EMPLOYEE per consultar un empleat mitjançant l'identificador del mateix.</p>\n<p class=\"wl l2\">ii) Fes la segona funció GET_EMPLOYEE per utilitzar l'operador d'igualtat en el valor subministrat en el paràmetre p_family_name.</p>\n<p class=\"wl l1\">d) Prem Run Script per tornar a crear i compilar el paquet.</p>\n<p class=\"wl l1\">e) Afegeix un procediment d'utilitat PRINT_EMPLOYEE al paquet EMP_PKG, de la següent forma:</p>\n<p class=\"wl l2\">i) El procediment accepta EMPLOYEES%ROWTYPE com a paràmetre.</p>\n<p class=\"wl l2\">ii) El procediment mostra el següent per a un empleat en una línia, mitjançant el paquet DBMS_OUTPUT:</p>\n<p class=\"wl l3\">- department_id</p>\n<p class=\"wl l3\">- employee_id</p>\n<p class=\"wl l3\">- first_name</p>\n<p class=\"wl l3\">- last_name</p>\n<p class=\"wl l3\">- job_id</p>\n<p class=\"wl l3\">- salary</p>\n<p class=\"wl l1\">f) Prem Run Script (F5) per crear i compilar el paquet.</p>\n<p class=\"wl l1\">g) Utilitza un bloc anònim per cridar a la funció EMP_PKG.GET_EMPLOYEE amb un identificador d'empleat 100 i amb cognom 'Joplin'. Utilitza el procediment PRINT_EMPLOYEE per mostrar els resultats per a cada fila tornada.</p>",
+  "sol": "CREATE OR REPLACE PACKAGE emp_pkg IS\n  PROCEDURE add_employee (\n    p_first_name  employees.first_name%TYPE,\n    p_last_name   employees.last_name%TYPE,\n    p_email       employees.email%TYPE,\n    p_job         employees.job_id%TYPE         DEFAULT 'SA_REP',\n    p_mgr         employees.manager_id%TYPE     DEFAULT 145,\n    p_sal         employees.salary%TYPE         DEFAULT 1000,\n    p_comm        employees.commission_pct%TYPE DEFAULT 0,\n    p_deptid      employees.department_id%TYPE  DEFAULT 30);\n  PROCEDURE add_employee (\n    p_first_name  employees.first_name%TYPE,\n    p_last_name   employees.last_name%TYPE,\n    p_deptid      employees.department_id%TYPE);\n  PROCEDURE get_employee (\n    p_empid  IN  employees.employee_id%TYPE,\n    p_sal    OUT employees.salary%TYPE,\n    p_job    OUT employees.job_id%TYPE);\n  FUNCTION get_employee (p_emp_id employees.employee_id%TYPE)\n    RETURN employees%ROWTYPE;\n  FUNCTION get_employee (p_family_name employees.last_name%TYPE)\n    RETURN employees%ROWTYPE;\n  PROCEDURE print_employee (p_rec_emp employees%ROWTYPE);\nEND emp_pkg;\n/\n\nCREATE OR REPLACE PACKAGE BODY emp_pkg IS\n  FUNCTION valid_deptid (p_deptid IN departments.department_id%TYPE)\n    RETURN BOOLEAN IS\n    v_dummy PLS_INTEGER;\n  BEGIN\n    SELECT 1\n    INTO   v_dummy\n    FROM   departments\n    WHERE  department_id = p_deptid;\n    RETURN TRUE;\n  EXCEPTION\n    WHEN NO_DATA_FOUND THEN\n      RETURN FALSE;\n  END valid_deptid;\n\n  PROCEDURE add_employee (\n    p_first_name  employees.first_name%TYPE,\n    p_last_name   employees.last_name%TYPE,\n    p_email       employees.email%TYPE,\n    p_job         employees.job_id%TYPE         DEFAULT 'SA_REP',\n    p_mgr         employees.manager_id%TYPE     DEFAULT 145,\n    p_sal         employees.salary%TYPE         DEFAULT 1000,\n    p_comm        employees.commission_pct%TYPE DEFAULT 0,\n    p_deptid      employees.department_id%TYPE  DEFAULT 30) IS\n  BEGIN\n    IF valid_deptid(p_deptid) THEN\n      INSERT INTO employees (employee_id, first_name, last_name, email,\n                             job_id, manager_id, hire_date, salary,\n                             commission_pct, department_id)\n      VALUES (employees_seq.NEXTVAL, p_first_name, p_last_name, p_email,\n              p_job, p_mgr, TRUNC(SYSDATE), p_sal, p_comm, p_deptid);\n    ELSE\n      RAISE_APPLICATION_ERROR(-20204, 'Invalid department ID. Try again.');\n    END IF;\n  END add_employee;\n\n  PROCEDURE add_employee (\n    p_first_name  employees.first_name%TYPE,\n    p_last_name   employees.last_name%TYPE,\n    p_deptid      employees.department_id%TYPE) IS\n    v_email  employees.email%TYPE;\n  BEGIN\n    v_email := UPPER(SUBSTR(p_first_name, 1, 1) || SUBSTR(p_last_name, 1, 7));\n    add_employee(p_first_name, p_last_name, v_email, p_deptid => p_deptid);\n  END add_employee;\n\n  PROCEDURE get_employee (\n    p_empid  IN  employees.employee_id%TYPE,\n    p_sal    OUT employees.salary%TYPE,\n    p_job    OUT employees.job_id%TYPE) IS\n  BEGIN\n    SELECT salary, job_id\n    INTO   p_sal, p_job\n    FROM   employees\n    WHERE  employee_id = p_empid;\n  END get_employee;\n\n  FUNCTION get_employee (p_emp_id employees.employee_id%TYPE)\n    RETURN employees%ROWTYPE IS\n    v_rec_emp employees%ROWTYPE;\n  BEGIN\n    SELECT * INTO v_rec_emp\n    FROM   employees\n    WHERE  employee_id = p_emp_id;\n    RETURN v_rec_emp;\n  END get_employee;\n\n  FUNCTION get_employee (p_family_name employees.last_name%TYPE)\n    RETURN employees%ROWTYPE IS\n    v_rec_emp employees%ROWTYPE;\n  BEGIN\n    SELECT * INTO v_rec_emp\n    FROM   employees\n    WHERE  last_name = p_family_name;\n    RETURN v_rec_emp;\n  END get_employee;\n\n  PROCEDURE print_employee (p_rec_emp employees%ROWTYPE) IS\n  BEGIN\n    DBMS_OUTPUT.PUT_LINE(p_rec_emp.department_id || ' ' ||\n                         p_rec_emp.employee_id   || ' ' ||\n                         p_rec_emp.first_name    || ' ' ||\n                         p_rec_emp.last_name     || ' ' ||\n                         p_rec_emp.job_id        || ' ' ||\n                         p_rec_emp.salary);\n  END print_employee;\nEND emp_pkg;\n/\n\nSET SERVEROUTPUT ON\nBEGIN\n  emp_pkg.print_employee(emp_pkg.get_employee(100));\n  emp_pkg.print_employee(emp_pkg.get_employee('Joplin'));\nEND;\n/",
+  "note": "Les dues funcions <code>get_employee</code> es distingeixen pel tipus del paràmetre: amb un número s'executa la que cerca per identificador i amb un text la que cerca pel cognom."
+ },
+ {
+  "sec": "Treballar amb paquets",
+  "n": 3,
+  "txt": "<p class=\"wl\">Com la companyia no canvia amb freqüència les seves dades de departament, pots millorar el rendiment de EMP_PKG afegint un procediment públic, INIT_DEPARTMENTS, per omplir una taula PL/SQL privada d'identificadors de</p>\n<p class=\"wl l0\">departament vàlids. Modifica la funció VALID_DEPTID per utilitzar el contingut de la taula PL/SQL privada amb el fi de validar els valors dels identificadors de departament.</p>\n<p class=\"wl l0\"><strong>Nota:</strong> el script de l'arxiu de solucions sol_04_03.sql conté el codi dels passos a, b i c.</p>\n<p class=\"wl l1\">a) En l'especificació del paquet, crea un procediment anomenat INIT_DEPARTMENTS sense paràmetres. Per fer-ho, afegeix el següent a la secció d'especificació del paquet abans de la especificació PRINT_EMPLOYEES:</p>\n<pre class=\"wpre\">PROCEDURE init_departments;</pre>\n<p class=\"wl l1\">b) En el cos del paquet, implanta el procediment INIT_DEPARTMENTS per emmagatzemar tots els identificadors de departament en una taula d'índex PL/SQL privada anomenada valid_departments que conté valores BOOLEAN.</p>\n<p class=\"wl l2\">i) Declara la variable valid_departments i la seva definició de tipus boolean_tab_type abans que tots els procediments del cos.</p>\n<p class=\"wl l2\">Introdueix el següent al començament del cos del paquet:</p>\n<pre class=\"wpre\">TYPE boolean_tab_type IS TABLE OF BOOLEAN\nINDEX BY BINARY_INTEGER;\nvalid_departments boolean_tab_type;</pre>\n<p class=\"wl l2\">ii) Utilitza el valor de la columna department_id com a índex per crear l'entrada en la taula de índex per indicar la seva presencia i assignar a l'entrada un valor de TRUE. Introdueix la declaració del procediment INIT_DEPARTMENTS al final del cos del paquet (justament després del procediment print_employees), de la sigüent forma:</p>\n<pre class=\"wpre\">PROCEDURE init_departments IS\nBEGIN\n   FOR rec IN (SELECT department_id FROM departments)\n     LOOP\n       valid_departments(rec.department_id) := TRUE;\n     END LOOP;\nEND;</pre>\n<p class=\"wl l2\">c) En el cos, crea un bloc d'inicialització que cridi al procediment INIT_DEPARTMENTS per inicialitzar la taula, de la següent forma:</p>\n<pre class=\"wpre\">BEGIN\n   init_departments;\nEND;</pre>\n<p class=\"wl l2\">d) Prem en Run Script (F5) per crear i compilar el paquet.</p>",
+  "sol": "-- Especificació: afegiu aquesta línia abans de print_employee\n  PROCEDURE init_departments;\n\n-- Cos: al principi, abans de tots els subprogrames\n  TYPE boolean_tab_type IS TABLE OF BOOLEAN\n    INDEX BY BINARY_INTEGER;\n  valid_departments boolean_tab_type;\n\n-- Cos: al final, després de print_employee\n  PROCEDURE init_departments IS\n  BEGIN\n    FOR rec IN (SELECT department_id FROM departments) LOOP\n      valid_departments(rec.department_id) := TRUE;\n    END LOOP;\n  END init_departments;\n\n-- Cos: bloc d'inicialització, just abans de END emp_pkg;\nBEGIN\n  init_departments;\nEND emp_pkg;\n/",
+  "note": "El tipus i la variable declarats al cos són <strong>privats</strong> i mantenen el valor durant tota la sessió. El bloc <code>BEGIN ... END</code> final del cos s'executa una sola vegada, el primer cop que la sessió fa servir el paquet."
+ },
+ {
+  "sec": "Treballar amb paquets",
+  "n": 4,
+  "txt": "<p class=\"wl\">Canvia la funció de processament de validació VALID_DEPTID per utilitzar la taula PL/SQL privada d'identificadors de departament.</p>\n<p class=\"wl l1\">a) Modifica la funció VALID_DEPTID per realitzar la validació utilitzant la taula PL/SQL de valors d'identificadors de departament. Prem en Run Script (F5) per crear el paquet. Compila el paquet.</p>\n<p class=\"wl l1\">b) Prova el codi cridant a ADD_EMPLOYEE amb el nom James Bond en el departament 15. Què succeïx?</p>\n<p class=\"wl l1\">c) Afegeix un nou departament. Especifica 15 como identificador del departament i 'Security' com a nom del departament. Confirma i verifica els canvis.</p>\n<p class=\"wl l1\">d) Prova el codi cridant a ADD_EMPLOYEE amb el nom James Bond en el departament 15. Què succeïx?</p>\n<p class=\"wl l1\">e) Executa el procediment EMP_PKG.INIT_DEPARTMENTS per actualitzar la taula interna PL/SQL amb les últimes dades del departament.</p>\n<p class=\"wl l1\">f) Prova el codi cridant a ADD_EMPLOYEE amb el nom James Bond en el departament 15. Què succeïx?</p>\n<p class=\"wl l1\">g) Suprimeox al empleat James Bond y el departament 15 de les seves respectives taules, confirma els canvis i refresca les dades del departament cridant al procediment EMP_PKG.INIT_DEPARTMENTS. Assegurat d'introduir SET SERVEROUTPUT ON abans.</p>",
+  "sol": "-- Nova versió de VALID_DEPTID dins del cos del paquet\n  FUNCTION valid_deptid (p_deptid IN departments.department_id%TYPE)\n    RETURN BOOLEAN IS\n  BEGIN\n    RETURN valid_departments.EXISTS(p_deptid);\n  END valid_deptid;\n\n-- b) Error: el departament 15 no existeix\nEXECUTE emp_pkg.add_employee('James', 'Bond', 15)\n\n-- c) Nou departament 15\nINSERT INTO departments (department_id, department_name)\nVALUES (15, 'Security');\nCOMMIT;\n\n-- d) Continua donant error\nEXECUTE emp_pkg.add_employee('James', 'Bond', 15)\n\n-- e) Refresca la taula interna\nEXECUTE emp_pkg.init_departments\n\n-- f) Ara funciona\nEXECUTE emp_pkg.add_employee('James', 'Bond', 15)\n\n-- g) Neteja\nDELETE FROM employees\nWHERE  first_name = 'James' AND last_name = 'Bond';\nDELETE FROM departments\nWHERE  department_id = 15;\nCOMMIT;\nSET SERVEROUTPUT ON\nEXECUTE emp_pkg.init_departments",
+  "note": "A l'apartat d) segueix fallant perquè la taula PL/SQL es va carregar en inicialitzar el paquet, quan el departament 15 encara no existia: la validació ja no consulta <code>DEPARTMENTS</code>. Cal cridar <code>init_departments</code> perquè vegi el nou departament."
+ },
+ {
+  "sec": "Treballar amb paquets",
+  "n": 5,
+  "txt": "<p class=\"wl\">Reorganitza els subprogrames en el cos de la especificació del paquet per a que estiguin en seqüència alfabètica.</p>\n<p class=\"wl l1\">a) Edita la especificació del paquet i reorganitza els subprogrames de forma alfabètica. Prem en Run Script per tornar a crear la especificació del paquet. Compila l'especificació del paquet. Què succeïx?</p>\n<p class=\"wl l1\">b) Edita el cos del paquet i reorganitza tots els subprogrames de forma alfabètica. Prem en Run Script per tornar a crear la especificació del paquet. Recompila l'especificació del paquet. Què succeïx?</p>\n<p class=\"wl l1\">c) Corregeix l'error de compilació utilitzant una declaració anticipada en el cos per a la referencia de subprograma adequada. Prem en Run Script per tornar a crear el paquet i, a continuació, recompila el paquet. Què succeïx?</p>",
+  "sol": "-- c) Declaració anticipada al principi del cos\nCREATE OR REPLACE PACKAGE BODY emp_pkg IS\n  TYPE boolean_tab_type IS TABLE OF BOOLEAN\n    INDEX BY BINARY_INTEGER;\n  valid_departments boolean_tab_type;\n\n  FUNCTION valid_deptid (p_deptid IN departments.department_id%TYPE)\n    RETURN BOOLEAN;\n\n  PROCEDURE add_employee (...) IS ...\n  ...\n  FUNCTION valid_deptid (p_deptid IN departments.department_id%TYPE)\n    RETURN BOOLEAN IS\n  BEGIN\n    RETURN valid_departments.EXISTS(p_deptid);\n  END valid_deptid;\n\nBEGIN\n  init_departments;\nEND emp_pkg;\n/",
+  "note": "<strong>a)</strong> L'ordre dins de l'especificació no importa: compila sense errors (el cos queda invàlid fins que es recompila). <strong>b)</strong> En ordenar el cos alfabèticament, <code>add_employee</code> crida <code>valid_deptid</code> abans que estigui declarada: <em>PLS-00313: 'VALID_DEPTID' not declared in this scope</em>. <strong>c)</strong> Una declaració anticipada (només la capçalera acabada en <code>;</code>) al principi del cos resol l'error. El codi mostra només les parts que canvien."
+ },
+ {
+  "sec": "Ús de paquets proporcionats per Oracle",
+  "n": 1,
+  "txt": "<p class=\"wl\">Crea un procediment anomenat EMPLOYEE_REPORT, que generi un informe d'empleats en un arxiu del sistema operatiu utilitzant el paquet UTL_FILE.</p>\n<p class=\"wl l0\">Aquest informe generarà una llista dels empleats que tenen un salari superior al salari mig del seu departament.</p>\n<p class=\"wl l1\">a) El procediment rebrà dos paràmetres. El primer és el directori de sortida. El segon és el nom de l'arxiu de text.</p>\n<p class=\"wl l0\"><strong>Nota:</strong> Utilitza el valor de la ubicació del directori UTL_FILE. Agrega una secció per manegar les excepcions que es poden produir al utilitzar el paquet UTL_FILE.</p>\n<p class=\"wl l1\">b) Crea i compila el procediment.</p>",
+  "intro": "<p class=\"wl l0\">Autoritzar al usuari HR a emprar el paquet UTL_FILE:</p>\n<pre class=\"wpre\">SQL&gt; connect sys as sysdba;\n\nSQL&gt; grant execute on sys.utl_file to hr;</pre>\n<p class=\"wl l0\">En aquesta pràctica, utilitzarà el paquet UTL_FILE per generar un informe d'arxiu de text dels empleats de cada departament. Primer cal crear i executar un procediment anomenat EMPLOYEE_REPORT, que generà un informe d'empleats en un arxiu del sistema operatiu utilitzant el paquet UTL_FILE. Aquest informe generarà una llista dels empleats que tenen un salari superior al salari mig del seu departament. Finalment, es mostrara el contingut de l'arxiu de text per pantalla.</p>",
+  "sol": "CREATE OR REPLACE PROCEDURE employee_report (\n  p_dir       IN VARCHAR2,\n  p_filename  IN VARCHAR2) IS\n  f  UTL_FILE.FILE_TYPE;\n\n  CURSOR c_emp IS\n    SELECT e.last_name, e.salary, e.department_id\n    FROM   employees e\n    WHERE  e.salary > (SELECT AVG(salary)\n                       FROM   employees\n                       WHERE  department_id = e.department_id)\n    ORDER BY e.department_id;\nBEGIN\n  f := UTL_FILE.FOPEN(p_dir, p_filename, 'W');\n  UTL_FILE.PUT_LINE(f, 'Employees who earn more than average salary: ');\n  UTL_FILE.PUT_LINE(f, 'REPORT GENERATED ON ' || SYSDATE);\n  UTL_FILE.NEW_LINE(f);\n\n  FOR emp IN c_emp LOOP\n    UTL_FILE.PUT_LINE(f, RPAD(emp.last_name, 30) || ' ' ||\n                         LPAD(NVL(TO_CHAR(emp.department_id, '9999'), '-'), 5) || ' ' ||\n                         LPAD(TO_CHAR(emp.salary, '$99,999.00'), 12));\n  END LOOP;\n\n  UTL_FILE.NEW_LINE(f);\n  UTL_FILE.PUT_LINE(f, '*** END OF REPORT ***');\n  UTL_FILE.FCLOSE(f);\nEXCEPTION\n  WHEN UTL_FILE.INVALID_PATH THEN\n    RAISE_APPLICATION_ERROR(-20001, 'Invalid directory or file name.');\n  WHEN UTL_FILE.INVALID_FILEHANDLE THEN\n    RAISE_APPLICATION_ERROR(-20002, 'Invalid file.');\n  WHEN UTL_FILE.WRITE_ERROR THEN\n    RAISE_APPLICATION_ERROR(-20003, 'Unable to write to file.');\nEND employee_report;\n/",
+  "note": "Prèviament, com a SYS, cal el permís sobre el paquet (<code>GRANT EXECUTE ON sys.utl_file TO hr;</code>) i un objecte directori amb permisos: <code>CREATE DIRECTORY reports_dir AS '/home/oracle/labs/plpu/reports';</code> i <code>GRANT READ, WRITE ON DIRECTORY reports_dir TO hr;</code>. La subconsulta correlacionada compara cada empleat amb la mitjana del seu departament."
+ },
+ {
+  "sec": "Ús de paquets proporcionats per Oracle",
+  "n": 2,
+  "txt": "<p class=\"wl\">Crida al procediment amb els dos arguments següents:</p>\n<p class=\"wl l1\">a) Utilitza REPORTS_DIR com alies per l'objecte de directori com a primer paràmtre.</p>\n<p class=\"wl l1\">b) Utilitza sal_rpt.txt com a segon paràmetre.</p>",
+  "sol": "EXECUTE employee_report('REPORTS_DIR', 'sal_rpt.txt')",
+  "note": "El nom del directori és el de l'objecte <code>DIRECTORY</code> en majúscules, no el camí del sistema operatiu."
+ },
+ {
+  "sec": "Ús de paquets proporcionats per Oracle",
+  "n": 3,
+  "txt": "<p class=\"wl\">Per mostrar el contingut de l'arxiu, procedeix de la següent forma:</p>\n<p class=\"wl l1\">a) Fes clic dues vegades en la icona Terminal de l'escriptori. Es mostrarà la finestra Terminal.</p>\n<p class=\"wl l1\">b) Situat en el directori on es trobi l'arxiu generat (/home/oracle/labs/plpu/reports),</p>\n<p class=\"wl l0\"><strong>Nota:</strong> pots utilitzar l'ordre pwd per mostrar el directori actual.</p>\n<p class=\"wl l1\">c) Llista el contingut del directori (ordre ls).</p>\n<p class=\"wl l1\">d) Obre l'arxiu transferit sal_rpt.txt, amb l'editor que vulguis.</p>",
+  "text": "Des d'un terminal del servidor:\n<pre class=\"wpre\">cd /home/oracle/labs/plpu/reports\npwd\nls\ncat sal_rpt.txt</pre>\nEl fitxer conté la capçalera, la llista d'empleats que cobren més que la mitjana del seu departament (cognom, departament i salari) i la línia <code>*** END OF REPORT ***</code>.",
+  "note": "El fitxer el crea el procés del servidor Oracle, per tant és a la màquina del servidor i no a la del client."
+ }
+];
+
+var TOPIC = 'aea3t8';
+var lastSec = null, lastSub = null;
+
+EXDATA.forEach(function(ex, k) {
+  var c = document.getElementById('ex-body');
+  if (ex.sec !== lastSec) {
+    var h = document.createElement('h2');
+    h.className = 'sec-title';
+    h.textContent = ex.sec;
+    c.appendChild(h);
+    lastSec = ex.sec; lastSub = null;
+  }
+  if (ex.sub && ex.sub !== lastSub) {
+    var h3 = document.createElement('h3');
+    h3.className = 'sub-title';
+    h3.textContent = ex.sub;
+    c.appendChild(h3);
+    lastSub = ex.sub;
+  }
+  if (ex.intro) {
+    var p = document.createElement('div');
+    p.className = 'sec-intro';
+    p.innerHTML = ex.intro;
+    c.appendChild(p);
+  }
+  var id = k + 1;
+  var div = document.createElement('div');
+  div.className = 'exercise';
+  div.id = TOPIC + '-ex' + id;
+  var note = ex.note ? '<div class="ri-note">'+ex.note+'</div>' : '';
+  var ansId = 'ans_' + TOPIC + '_' + id;
+  var sqlId = 'sql_' + TOPIC + '_' + id;
+  div.innerHTML =
+    '<div class="ex-head">' +
+      '<div class="ex-num">' + ex.n + '</div>' +
+      '<div><div class="ex-name">Exercici ' + ex.n + '</div></div>' +
+    '</div>' +
+    '<div class="ex-enunciat">' + ex.txt + '</div>' +
+    '<button class="ri-btn" onclick="reveal(this,\'' + ansId + '\')">&#9654; Veure soluci&#243;</button>' +
+    '<div class="ri-ans" id="' + ansId + '">' +
+      '<div class="ri-ans-label">Soluci&#243;</div>' +
+      (ex.sol ? '<code class="sql-out" id="' + sqlId + '"></code>' : '<div class="ri-text">' + ex.text + '</div>') +
+      note +
+    '</div>';
+  c.appendChild(div);
+  var sqlEl = document.getElementById(sqlId);
+  if (sqlEl) sqlEl.innerHTML = cPL(ex.sol);
+});
+</script>
+</body>
+</html>
